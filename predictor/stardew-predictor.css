@@ -1,0 +1,624 @@
+/* stardew-predictor.css
+ * https://mouseypounds.github.io/stardew-predictor/
+ * Page background, body, links and .panel come from ../shared/theme.css (loaded after this file).
+ */
+
+h3 {
+	margin: 20px 0 6px;
+}
+.tab-panel > h3 {
+	margin: 4px 0 8px;
+	font-size: 1.2em;
+}
+#input-container { display: none; }
+#output-container {
+	display: none;
+	min-height: 750px;
+}
+#progress-container { display: none; }
+.initial_hide { display: none; }
+.code {
+	font-weight: bold;
+	white-space: pre;
+}
+#share_URL, #advanced_example {
+	white-space: normal;
+	word-break: break-all;
+}
+.pts, .strong {
+	font-weight: bold;
+}
+.none {
+	color: var(--muted);
+}
+.path {
+	word-break: break-all;
+}
+/* The native file input shows browser-language text, so a styled label stands in for it. */
+.file-picker {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 6px 12px;
+}
+.file-picker input[type="file"] {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	opacity: 0;
+	overflow: hidden;
+}
+.file-button {
+	padding: 5px 16px;
+	color: #fff;
+	background: var(--wood);
+	border-radius: 8px;
+	font-weight: 600;
+	cursor: pointer;
+}
+.file-button:hover {
+	background: var(--accent);
+}
+.file-picker input[type="file"]:focus-visible + .file-button {
+	outline: 2px solid var(--accent);
+	outline-offset: 2px;
+}
+#file_name {
+	color: var(--ink-soft);
+}
+.flag-no {
+	color: var(--muted);
+}
+.can {
+	font-weight: 600;
+	color: var(--wood-dark);
+}
+.result:before {
+	content: "\25c8 ";
+	margin-right: 3px;
+	color: var(--accent);
+}
+.result {
+	padding-left: 15px;
+}
+
+/* The navigation box is never filled in; keep it out of the way. */
+#TOC, #TOC-details {
+	display: none;
+}
+
+/* Tabs: labels wrap onto as many rows as needed, the panel sits underneath. */
+#tabset-div {
+	padding: 6px 0 0;
+}
+.tabset {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+}
+.tabset > input[type="radio"] {
+	position: absolute;
+	left: -200vw;
+}
+.tabset .tab-panel {
+	display: none;
+}
+/* This needs new entries every time we add a new tab */
+.tabset > input:first-child:checked ~ .tab-panels > .tab-panel:first-child,
+.tabset > input:nth-child(3):checked ~ .tab-panels > .tab-panel:nth-child(2),
+.tabset > input:nth-child(5):checked ~ .tab-panels > .tab-panel:nth-child(3),
+.tabset > input:nth-child(7):checked ~ .tab-panels > .tab-panel:nth-child(4),
+.tabset > input:nth-child(9):checked ~ .tab-panels > .tab-panel:nth-child(5),
+.tabset > input:nth-child(11):checked ~ .tab-panels > .tab-panel:nth-child(6),
+.tabset > input:nth-child(13):checked ~ .tab-panels > .tab-panel:nth-child(7),
+.tabset > input:nth-child(15):checked ~ .tab-panels > .tab-panel:nth-child(8),
+.tabset > input:nth-child(17):checked ~ .tab-panels > .tab-panel:nth-child(9),
+.tabset > input:nth-child(19):checked ~ .tab-panels > .tab-panel:nth-child(10),
+.tabset > input:nth-child(21):checked ~ .tab-panels > .tab-panel:nth-child(11),
+.tabset > input:nth-child(23):checked ~ .tab-panels > .tab-panel:nth-child(12),
+.tabset > input:nth-child(25):checked ~ .tab-panels > .tab-panel:nth-child(13),
+.tabset > input:nth-child(27):checked ~ .tab-panels > .tab-panel:nth-child(14),
+.tabset > input:nth-child(29):checked ~ .tab-panels > .tab-panel:nth-child(15),
+.tabset > input:nth-child(31):checked ~ .tab-panels > .tab-panel:nth-child(16),
+.tabset > input:nth-child(33):checked ~ .tab-panels > .tab-panel:nth-child(17),
+.tabset > input:nth-child(35):checked ~ .tab-panels > .tab-panel:nth-child(18),
+.tabset > input:nth-child(37):checked ~ .tab-panels > .tab-panel:nth-child(19),
+.tabset > input:nth-child(39):checked ~ .tab-panels > .tab-panel:nth-child(20),
+.tabset > input:nth-child(41):checked ~ .tab-panels > .tab-panel:nth-child(21),
+.tabset > input:nth-child(43):checked ~ .tab-panels > .tab-panel:nth-child(22)
+{
+	display: block;
+}
+.tabset > label {
+	padding: 5px 14px;
+	border: 2px solid rgba(138, 75, 20, .35);
+	border-radius: 999px;
+	cursor: pointer;
+	font-weight: 600;
+	line-height: 1.5;
+	background-color: #fffaf0;
+	color: var(--ink-soft);
+	white-space: nowrap;
+	user-select: none;
+}
+.tabset > label:hover {
+	border-color: var(--wood);
+	color: var(--wood-dark);
+	background-color: var(--paper-deep);
+}
+.tabset > input:focus-visible + label {
+	outline: 2px solid var(--accent);
+	outline-offset: 2px;
+}
+.tabset > input:checked + label {
+	border-color: var(--wood-dark);
+	background-color: var(--wood);
+	color: #fff;
+	box-shadow: 0 2px 0 rgba(91, 50, 16, .35);
+}
+.tab-panels {
+	flex-basis: 100%;
+	min-width: 0;
+	margin-top: 6px;
+}
+.tab-panel {
+	padding: 12px 14px 18px;
+	border: 2px solid rgba(138, 75, 20, .45);
+	border-radius: 12px;
+	background-color: var(--paper-deep);
+}
+.tab-panel .intro, .tab-panel p, .tab-panel li {
+	max-width: 62em;
+}
+output {
+	display: block;
+	max-width: 100%;
+}
+
+/* Browse and search controls */
+.tab-panel fieldset {
+	margin: 10px 0;
+	background: rgba(255, 250, 240, .6);
+}
+.buttons {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+	justify-content: space-between;
+}
+.buttons > button {
+	flex: 1 1 auto;
+	white-space: nowrap;
+}
+#mines-buttons, #train-buttons, #night-buttons, #crane-buttons, #winterstar-buttons {
+	max-width: 57em;
+}
+#cart-buttons, #cart-search, #krobus-buttons, #krobus-search, #wallpaper-buttons, #wallpaper-search {
+	max-width: 45em;
+}
+#geode-buttons, #geode-search, #enchant-buttons {
+	max-width: 67em;
+}
+fieldset input.search {
+	width: 16em;
+	max-width: 60%;
+	margin-right: 4px;
+}
+fieldset select {
+	margin: 4px 0;
+}
+fieldset label {
+	cursor: pointer;
+}
+
+/* Tables */
+table.output, table.calendar {
+	border: 2px solid var(--wood-dark);
+	background-color: #fffdf7;
+	border-collapse: collapse;
+	margin: 6px 0 4px;
+}
+th, td {
+	border: 1px solid rgba(91, 50, 16, .35);
+	text-align: center;
+}
+th {
+	padding: 4px 8px;
+	color: #fff4dc;
+	background-color: var(--wood-dark);
+	font-weight: 600;
+}
+th a:link, th a:visited {
+	color: #ffe9c4;
+}
+td {
+	color: var(--ink);
+}
+table.output th, table.output td {
+	padding: 4px 9px;
+}
+table.output tbody tr:nth-child(even) > td:not(.past):not(.current):not(.count):not(.legend) {
+	background-color: #fbf3e3;
+}
+table.output tr:not(.past):not(.current):hover > td:not(.past):not(.current):not(.count):not(.legend) {
+	background-color: #fff0cf;
+}
+.calendar td {
+	text-align: left;
+	vertical-align: top;
+	padding: 0;
+	min-width: 7.5em;
+	white-space: nowrap;
+	font-size: .93em;
+}
+.calendar thead tr:first-child th {
+	font-size: 1.1em;
+	letter-spacing: .05em;
+}
+td.compact {
+	font-size: 90%;
+}
+.summary td {
+	border: none;
+	text-align: left;
+	color: var(--ink);
+	vertical-align: top;
+	padding: 0 24px 0 0;
+}
+tr.past > td, td.past, td.count {
+	background-color: #e4ddd2;
+	color: #5c5249;
+}
+tr.current > td, td.current {
+	background-color: #ffe0a3;
+}
+td.count {
+	font-weight: 600;
+}
+.date {
+	display: inline-block;
+	border-style: solid;
+	border-color: rgba(91, 50, 16, .5);
+	border-width: 0 1px 1px 0;
+	border-radius: 0 0 6px 0;
+	text-align: right;
+	padding: 0 4px 0 0;
+	min-width: 1.4em;
+	font-weight: 600;
+	color: var(--wood-dark);
+}
+.wind {
+	display: inline-block;
+	text-align: right;
+	vertical-align: top;
+	padding: 0 3px 3px 0;
+	width: 6.5em;
+}
+.middle > * {
+	vertical-align: middle;
+}
+.swatch {
+	display: inline-block;
+	border: 1px solid black;
+	line-height: 1;
+}
+td hr {
+	border-style: dashed;
+	border-color: rgba(91, 50, 16, .45);
+	border-width: 1px 0 0 0;
+	width: 90%;
+	text-align: center;
+}
+.cell {
+	display: inline-block;
+	padding: 2px 4px;
+}
+td .train, td .night, td .crane, td .resort {
+	text-align: center;
+	width: 100%;
+}
+td.legend {
+	border-top: 2px solid var(--wood-dark);
+	text-align: center;
+	background-color: #fff7e6;
+	color: var(--ink-soft);
+	font-size: .92em;
+	white-space: normal;
+	padding: 6px 10px;
+}
+th.day {
+	min-width: 12em;
+}
+th.item {
+	min-width: 8em;
+}
+th.shirt-item {
+	min-width: 36px;
+}
+.shirt-name {
+	white-space: nowrap;
+}
+th.multi, th.item, td.item {
+	border-left-width: 2px;
+}
+th.qty {
+	width: 2.5em;
+}
+th.price {
+	width: 4.5em;
+}
+th.index {
+	width: 3em;
+}
+th.geode-result {
+	width: 8em;
+}
+th.wp-result {
+	width: 10.5em;
+}
+th.long_list {
+	width: 36em;
+}
+td.long_list {
+	text-align: left;
+}
+table.params td:nth-child(3) {
+	white-space: nowrap;
+}
+
+/* Icon images */
+img.icon {
+	vertical-align: -2px;
+	width: 16px;
+	height: 16px;
+	background-image:url("./all_icons.png")
+}
+img.small-icon {
+	vertical-align: -2px;
+	width: 13px;
+	height: 16px;
+	background-image:url("./all_icons.png")
+}
+img.event {
+	vertical-align: -1px;
+	width: 32px;
+	height: 32px;
+	background-image:url("./all_icons.png")
+}
+img.mid {
+/*	vertical-align: -1px;*/
+	width: 16px;
+	height: 24px;
+	background-image:url("./all_icons.png")
+}
+img.tall {
+	vertical-align: -1px;
+	width: 16px;
+	height: 32px;
+	background-image:url("./all_icons.png")
+}
+img.season {
+	border: 1px solid black;
+	width: 12px;
+	height: 8px;
+	background-image:url("./all_icons.png")
+}
+img.dark {
+  filter: drop-shadow(1px 0 0 #888) 
+          drop-shadow(-1px 0 0 #888)
+          drop-shadow(0 1px 0 #888)
+          drop-shadow(0 -1px 0 #888);
+}
+img#train {
+    background-position: 0px 0px;
+	width: 64px;
+}
+img#event_b {
+    background-position: -100px 0px;
+	width: 28px;
+}
+img#event_c {
+    background-position: 0px -32px;
+}
+img#event_f {
+    background-position: -96px -32px;
+}
+img#event_m {
+    background-position: -64px -32px;
+}
+img#event_o {
+    background-position: -32px -32px;
+}
+img#event_w {
+    background-position: -64px 0px;
+	width: 36px;
+}
+img#movie_gs {
+	background-position: 0px -64px;
+	height: 32px;
+}
+img#stump {
+	background-position: -16px -64px;
+}
+img#geode_r {
+    background-position: 0px -96px;
+}
+img#geode_f {
+    background-position: -16px -96px;
+}
+img#geode_m {
+    background-position: -32px -96px;
+}
+img#geode_o {
+    background-position: -48px -96px;
+}
+img#geode_t {
+    background-position: -32px -112px;
+}
+img#geode_c {
+    background-position: -80px -112px;
+}
+img#gunther {
+    background-position: -64px -96px;
+}
+img#pierre {
+    background-position: 0px -112px;
+}
+img#morris {
+    background-position: -16px -112px;
+}
+img#icon_m {
+    background-position: -80px -96px;
+}
+img#icon_s {
+    background-position: -96px -96px;
+}
+img#icon_i {
+    background-position: -112px -96px;
+}
+img#icon_q {
+    background-position: -48px -112px;
+}
+img#icon_d {
+    background-position: -64px -112px;
+}
+img#icon_h {
+    background-position: -96px -112px;
+}
+img#icon_b {
+    background-position: -112px -112px;
+}
+img#enchant_w {
+    background-position: 0px -128px;
+}
+img#enchant_p {
+    background-position: -16px -128px;
+}
+img#enchant_a {
+    background-position: -32px -128px;
+}
+img#enchant_h {
+    background-position: -48px -128px;
+}
+img#enchant_c {
+    background-position: -64px -128px;
+}
+img#enchant_f {
+    background-position: -80px -128px;
+}
+img#enchant_n {
+    background-position: -96px -128px;
+}
+img#no_sew {
+    background-position: -112px -128px;
+}
+img#mbox_b {
+    background-position: -0px -144px;
+}
+img#mbox_g {
+    background-position: -16px -144px;
+}
+img#w_sun {
+    background-position: -32px -144px;
+}
+img#w_rain {
+    background-position: -48px -144px;
+}
+img#bless_d1 {
+    background-position: -64px -144px;
+}
+img#bless_d2 {
+    background-position: -80px -144px;
+}
+img#bless_r {
+    background-position: -96px -144px;
+}
+img#bless_nr {
+    background-position: -112px -144px;
+}
+img#sea_0 {
+    background-position: -32px -64px;
+}
+img#sea_1 {
+    background-position: -32px -72px;
+}
+img#sea_2 {
+    background-position: -32px -80px;
+}
+img#sea_3 {
+    background-position: -32px -88px;
+}
+
+/* tooltip implementation based on code from Andrea Ligios
+   https://stackoverflow.com/questions/7117073/how-to-add-a-tooltip-to-a-div
+   https://jsfiddle.net/AndreaLigios/jtLbpy62/
+ */
+[data-tooltip] {
+	cursor: help;
+}
+[data-tooltip]:before {
+	position: absolute;
+	content: attr(data-tooltip);
+	opacity: 0;
+	box-shadow: 0 4px 12px rgba(60, 30, 5, .3);
+	border: 1px solid var(--wood);
+	border-radius: 8px;
+	padding: .5em .8em;
+	color: var(--ink);
+	white-space: pre;
+	text-align: left;
+	font-weight: normal;
+	font-size: .92rem;
+	pointer-events: none;
+}
+[data-tooltip]:hover:before {
+	opacity: 0.97;
+	background: var(--paper);
+	margin-top: -1.5em;
+	margin-left: .5em;
+	z-index: 2;
+}
+[data-tooltip]:not([data-tooltip-persistent]):before {
+	pointer-events: none;
+}
+
+/* Narrow screens: wide tables scroll inside their panel instead of stretching the page. */
+@media (max-width: 960px) {
+	.tab-panel output, .table-scroll {
+		overflow-x: auto;
+		-webkit-overflow-scrolling: touch;
+	}
+	.tab-panel {
+		padding: 10px 10px 14px;
+	}
+	table.output th, table.output td {
+		white-space: nowrap;
+	}
+	table.output td.long_list, table.output td.legend, table.output td.count, table.output td.note {
+		white-space: normal;
+		min-width: 14em;
+	}
+}
+@media (max-width: 640px) {
+	.tabset > label {
+		padding: 4px 10px;
+		font-size: .92em;
+	}
+	.summary td {
+		display: block;
+		padding: 0;
+	}
+	.buttons > button {
+		flex: 1 1 40%;
+	}
+	fieldset input.search {
+		max-width: 55%;
+	}
+	th.day {
+		min-width: 8em;
+	}
+	.code {
+		white-space: pre-wrap;
+		word-break: break-all;
+	}
+}

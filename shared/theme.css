@@ -1,0 +1,193 @@
+/* theme.css
+ * Look and feel shared by the landing page and the three helpers. Each helper loads this
+ * after its own stylesheet, so rules here win over the originals where they overlap.
+ */
+
+:root {
+	--sky: #8fb8f5;
+	--mist: #d8f3f5;
+	--grass: #6fc46b;
+	--paper: #fff3dc;
+	--paper-deep: #fbe5bd;
+	--wood: #8a4b14;
+	--wood-dark: #5b3210;
+	--ink: #4a2a0c;
+	--ink-soft: #7a5a3a;
+	--accent: #c8721a;
+	--good: #1f6b2a;
+	--bad: #b3261e;
+	--muted: #8a8378;
+	--radius: 14px;
+	--font: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Source Han Sans SC",
+		system-ui, -apple-system, "Segoe UI", sans-serif;
+	--mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+
+html {
+	min-height: 100%;
+	background-color: var(--sky);
+	background-image: linear-gradient(to bottom, var(--sky), var(--mist) 55%, var(--grass));
+	background-attachment: fixed;
+}
+
+body {
+	max-width: 1180px;
+	margin: 0 auto;
+	padding: 12px 16px 40px;
+	color: var(--ink);
+	font-family: var(--font);
+	font-size: 15px;
+	line-height: 1.7;
+	-webkit-font-smoothing: antialiased;
+}
+
+a:link, a:visited { color: var(--wood); text-underline-offset: 2px; }
+a:hover { color: var(--accent); }
+a:active { color: #ffa000; }
+
+h1, h2, h3, h4 { line-height: 1.35; color: var(--wood-dark); }
+h1 { font-size: 1.7em; margin: .3em 0 .5em; }
+h2 { font-size: 1.25em; margin: .6em 0 .4em; }
+h3 { font-size: 1.08em; }
+
+/* Site navigation */
+.sdv-nav {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 4px;
+	margin: 0 0 12px;
+	padding: 6px 8px;
+	background: var(--wood-dark);
+	border-radius: var(--radius);
+	box-shadow: 0 2px 0 rgba(0, 0, 0, .18);
+}
+.sdv-nav a {
+	padding: 5px 14px;
+	border-radius: 9px;
+	color: #ffe9c4;
+	text-decoration: none;
+	font-weight: 600;
+}
+.sdv-nav a:link, .sdv-nav a:visited { color: #ffe9c4; }
+.sdv-nav a:hover { background: rgba(255, 255, 255, .14); color: #fff; }
+.sdv-nav a[aria-current="page"] { background: var(--paper); color: var(--wood-dark); }
+.sdv-nav .sdv-nav-home { margin-right: auto; font-weight: 700; }
+
+/* Panels */
+.panel {
+	margin: 0 0 14px;
+	padding: 14px 22px 16px;
+	background-color: var(--paper);
+	border: 3px solid var(--wood);
+	border-radius: var(--radius);
+	box-shadow: 0 3px 0 rgba(91, 50, 16, .35), 0 10px 24px rgba(40, 60, 30, .12);
+}
+#header { padding-right: 22px; }
+#footer {
+	padding: 10px 22px;
+	color: var(--ink-soft);
+	font-size: .9em;
+	text-align: center;
+}
+
+/* Text helpers: italics read poorly in Chinese, so emphasis uses weight and color instead. */
+.ach, .warn, .note, .book, .booktitle, .explain, .none {
+	font-style: normal;
+}
+.note, .warn { color: var(--accent); font-weight: 600; }
+.ach, .book, .booktitle { font-weight: 600; }
+.path, .code {
+	padding: 1px 6px;
+	background: var(--paper-deep);
+	border-radius: 5px;
+	font-family: var(--mono);
+	font-size: .92em;
+}
+.error { color: var(--bad); font-size: 1.2em; }
+.ach_yes, .ms_yes, .pt_yes { color: var(--good); }
+.ach_no, .ms_no, .pt_no { color: var(--bad); }
+.ach_imp, .ms_imp, .pt_imp { color: var(--muted); }
+
+/* Form controls */
+button, select, input[type="text"], input[type="number"], input[type="button"], input[type="submit"] {
+	padding: 4px 10px;
+	color: var(--ink);
+	background: #fffaf0;
+	border: 2px solid var(--wood);
+	border-radius: 8px;
+	font: inherit;
+	font-size: .95em;
+}
+button, input[type="button"], input[type="submit"] {
+	background: var(--paper-deep);
+	font-weight: 600;
+	cursor: pointer;
+}
+button:hover:not(:disabled), input[type="button"]:hover:not(:disabled), input[type="submit"]:hover:not(:disabled) {
+	background: #ffd58f;
+}
+button:disabled, input:disabled { opacity: .5; cursor: default; }
+button:focus-visible, select:focus-visible, input:focus-visible, a:focus-visible {
+	outline: 2px solid var(--accent);
+	outline-offset: 2px;
+}
+input[type="file"] { max-width: 100%; font: inherit; }
+input[type="file"]::file-selector-button {
+	margin-right: 10px;
+	padding: 5px 14px;
+	color: #fff;
+	background: var(--wood);
+	border: none;
+	border-radius: 8px;
+	font: inherit;
+	font-weight: 600;
+	cursor: pointer;
+}
+input[type="file"]::file-selector-button:hover { background: var(--accent); }
+input[type="checkbox"], input[type="radio"] { accent-color: var(--wood); }
+fieldset {
+	margin: 8px 0;
+	padding: 8px 14px 10px;
+	border: 2px solid rgba(138, 75, 20, .45);
+	border-radius: 10px;
+}
+legend { padding: 0 6px; color: var(--wood-dark); font-weight: 600; }
+progress { width: 100%; height: 14px; accent-color: var(--wood); }
+
+/* Landing page */
+.sdv-hero { text-align: center; }
+.sdv-hero p { margin: 0 auto; max-width: 40em; color: var(--ink-soft); text-wrap: balance; }
+.sdv-cards {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+	gap: 14px;
+	margin: 0 0 14px;
+}
+.sdv-card {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	margin: 0;
+	text-decoration: none;
+	transition: transform .12s ease, box-shadow .12s ease;
+}
+.sdv-card:link, .sdv-card:visited { color: var(--ink); }
+.sdv-card:hover {
+	color: var(--ink);
+	transform: translateY(-3px);
+	box-shadow: 0 6px 0 rgba(91, 50, 16, .35), 0 16px 30px rgba(40, 60, 30, .18);
+}
+.sdv-card img { width: 48px; height: 48px; image-rendering: pixelated; }
+.sdv-card h2 { margin: 4px 0 0; }
+.sdv-card p { margin: 0; color: var(--ink-soft); }
+.sdv-card .sdv-card-go { margin-top: auto; padding-top: 8px; color: var(--accent); font-weight: 700; }
+
+@media (max-width: 640px) {
+	body { padding: 8px 8px 32px; font-size: 14px; }
+	.panel { padding: 10px 14px 12px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.sdv-card { transition: none; }
+}

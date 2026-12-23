@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<title>星露谷存档体检</title>
+
+<meta charset="UTF-8" />
+<meta property="og:title" content="星露谷存档体检" />
+<meta property="og:description" content="读取《星露谷物语》存档，检查各项成就与里程碑的进度，并列出还缺什么。" />
+<meta name="description" content="读取《星露谷物语》存档，检查各项成就与里程碑的进度，并列出还缺什么。" />
+<meta name="theme-color" content="#fff3dc">
+<meta name="author" content="MouseyPounds" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+<link rel="stylesheet" type="text/css" href="./stardew-checkup.css?v=5.0.5-zh3" />
+<link rel="stylesheet" type="text/css" href="../shared/theme.css" />
+<link rel="icon" type="image/png" href="./favicon_c.png" />
+
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
+<script>window.jQuery || document.write('<script src="./jquery-3.2.1.min.js"><\/script>')</script>
+<script src="https://cdn.jsdelivr.net/npm/js-cookie@2.2.1/src/js.cookie.min.js"></script>
+<script>window.Cookies || document.write('<script src="./js.cookie-2.2.1.min.js"><\/script>')</script>
+<script src="../shared/sdv-zh.js"></script>
+<script src="./checkup-guides.js?v=5.0.5-zh3"></script>
+<script src="./stardew-checkup.js?v=5.0.5-zh3"></script>
+<script src="./pako.min.js"></script>
+
+</head>
+<body>
+<nav class="sdv-nav">
+<a class="sdv-nav-home" href="../index.html">星露谷物语助手</a>
+<a href="../checkup/index.html" aria-current="page">存档体检</a>
+<a href="../fair/index.html">展览会助手</a>
+<a href="../predictor/index.html">预测器</a>
+</nav>
+
+<nav id="TOC" aria-label="本页目录">
+<h1><button type="button" id="TOC-toggle" aria-expanded="false" aria-controls="TOC-details">目录</button></h1>
+<div id="TOC-details">
+</div>
+</nav>
+
+<div id="header" class="panel">
+<h1>星露谷存档体检</h1>
+<h2 id="sec_about">关于</h2>
+<p>这个工具读取<a href="https://stardewvalley.net/">《星露谷物语》</a>存档，检查各项成就与里程碑的进度，并列出还缺什么。目前可检查 46 项成就，以及爷爷的评价、姜岛升级、完美度、社交关系等其他进度和收集要素。</p>
+<p>支持 1.6 版的大部分新增和改动内容；只有检测到存档来自 1.6 版时，结果中才会出现 1.6 专属内容。<span class="strong note">载入 1.6 存档会看到剧透。可以用下面的“输出选项”隐藏部分版块的结果，但新版块的标题仍然可见，旧版块的详情中也会出现新物品。</span></p>
+<p>本页是 MouseyPounds 所作 Stardew Checkup 的简体中文版。原版使用 JavaScript 编写，基于 <a href="https://jquery.com/">jQuery</a>、<a href="https://github.com/substack/semver-compare">semver-compare</a>、<a href="https://github.com/js-cookie/js-cookie">Javascript Cookie</a> 和 <a href="https://github.com/nodeca/pako">pako</a>，托管于 <a href="https://mouseypounds.github.io/stardew-checkup/">GitHub Pages</a>，源代码见 <a href="https://github.com/MouseyPounds/stardew-checkup">GitHub 仓库</a>。原作者在<a href="https://forums.stardewvalley.net/threads/web-apps-stardew-checkup-predictor-and-fair-helper.28393/">星露谷官方论坛的帖子</a>中及 Discord（<span class="code">@mouseypounds</span>）收集错误报告和建议（英文）。</p>
+</div>
+
+<div id="input-container" class="panel">
+<h2 id="sec_save_file">选择存档</h2>
+<p>先设置输出选项，再选择存档。<span class="note">摘要</span>显示成就或目标是否已达成，<span class="note">详情</span>是 NPC 事件清单、仍需物品清单等内容。<span class="note">新版块</span>指 1.6 版新增的版块。</p>
+<div class="radio_sets">
+<fieldset id="output-prefs-old" class="radio_set">
+<legend>输出选项（旧版块）</legend>
+<label><input type="radio" name="opt-old" value="show_all"> 显示摘要和详情</label>
+<label><input type="radio" name="opt-old" value="hide_details" checked="checked"> 显示摘要，隐藏详情</label>
+<label><input type="radio" name="opt-old" value="hide_all"> 隐藏摘要和详情</label>
+</fieldset>
+<fieldset id="output-prefs-new" class="radio_set">
+<legend>输出选项（新版块）</legend>
+<label><input type="radio" name="opt-new" value="show_all"> 显示摘要和详情</label>
+<label><input type="radio" name="opt-new" value="hide_details"> 显示摘要，隐藏详情</label>
+<label><input type="radio" name="opt-new" value="hide_all" checked="checked"> 隐藏摘要和详情</label>
+</fieldset>
+</div>
+
+<p class="file_row"><label for="file_select">存档文件：</label><input type="file" id="file_select" /></p>
+<p>请选择以农场主名（或农场名）加 ID 数字命名的完整存档文件（如 <span class="path">Fred_148093307</span>），不要选 <span class="path">SaveGameInfo</span>，它缺少所需信息。</p>
+<p>默认存档位置：</p>
+<ul class="save_paths"><li>Windows：<span class="path">%AppData%\StardewValley\Saves\</span></li>
+<li>Mac OSX 和 Linux：<span class="path">~/.config/StardewValley/Saves/</span></li>
+<li>Proton Steam（Ubuntu）：<span class="path">~/.steam/debian-installation/steamapps/compatdata/413150/pfx/drive_c/users/steamuser/AppData/Roaming/StardewValley/Saves/</span></li>
+</ul>
+</div>
+
+<div id="progress-container" class="panel">
+<h2 id="sec_working">正在处理……</h2>
+<progress id="progress" value="0" max="100"></progress>
+<div id="parse-error"></div>
+</div>
+
+<div id="output-container" class="panel">
+<h2 id="sec_results">检查结果</h2>
+<output id="out"> </output>
+</div>
+
+<div id="PlayerList">
+</div>
+
+<div id="changelog" class="panel">
+<noscript><span class="error">浏览器不支持或禁用了 JavaScript，存档体检无法运行。</span></noscript>
+<h2 id="sec_changelog">更新日志</h2>
+<ul>
+<li>2026-12-21 - v5.0.5-zh2 - 列出已完成和未完成的剧情任务；金色核桃按区域给出具体找法</li>
+<li>2024-04-18 - v5.0.5 - 支持 Switch 压缩存档；适配 1.6.4；从 NPC 列表中移除松露蟹</li>
+<li>2024-04-10 - v5.0.4 - 修复书籍能力的错误</li>
+<li>2024-04-02 - v5.0.3 - 修复几个老问题</li>
+<li>2024-03-30 - v5.0.2 - 错误处理更友好</li>
+<li>2024-03-28 - v5.0.1 - 移除混进社交摘要的怪物</li>
+<li>2024-03-19 - v5.0 - 支持星露谷物语 1.6</li>
+<li>2021-01-07 - v4.0.3 - 更新怪物狩猎统计；新增特殊任务追踪</li>
+<li>2021-01-03 - v4.0.2 - 更新怪物狩猎数量；钓鱼统计忽略特殊家具；修复博物馆详情</li>
+<li>2020-12-23 - v4.0.1 - 修复多人存档解析问题</li>
+<li>2020-12-22 - v4.0 - 新增输出选项；初步支持星露谷物语 1.5</li>
+<li>2020-07-24 - v3.0.5 - 修复可错过事件检查的小问题；更新页脚论坛链接</li>
+<li>2019-12-27 - v3.0.4 - 修正玛鲁 14 心事件 ID（感谢 SweetGarage）及一处拼写错误（感谢 debashisbiswas）</li>
+<li>2019-12-07 - v3.0.3 - 再次调整版本检测，以识别 1.4.2 这类版本号</li>
+<li>2019-12-01 - v3.0.2 - 修复 Joja 社区发展摘要的错误</li>
+<li>2019-11-30 - v3.0.1 - 正确识别 1.4 版第一天的存档</li>
+<li>2019-11-26 - v3.0 - 支持星露谷物语 1.4</li>
+<li>2019-08-15 - v2.5.1 - 修复社交输出重复；来自 debashisbiswas 的 PR</li>
+<li>2019-06-22 - v2.5 - 社交版块新增“自我介绍”任务摘要</li>
+</ul>
+<div id="changelog_old" class="collapsible">
+<h3>更早的更新</h3> <button id="changelog_toggle" type="button" data-target="changelog_old_details">显示</button>
+<ul class="initial_hide changelog_old_details">
+<li>2019-02-22 - v2.4.1 - 修复多人存档中有效农场帮手的检测</li>
+<li>2019-01-30 - v2.4 - 改进 iOS 存档支持</li>
+<li>2019-01-02 - v2.3.2 - 爷爷的评价支持多人婚姻检测</li>
+<li>2019-01-01 - v2.3.1 - 修复上次更新引入的多人处理错误</li>
+<li>2018-12-30 - v2.3 - 改进烹饪和制造摘要对模组内容的处理</li>
+<li>2018-10-03 - v2.2.3 - 潘姆的房子升级后，部分潘妮心事件标为无法达成；修正星之果实措辞</li>
+<li>2018-09-07 - v2.2.2 - 社区中心未全部完成时，Joja 成就不再标为无法达成</li>
+<li>2018-09-01 - v2.2.1 - 识别模组的制造配方；折叠较早的更新日志</li>
+<li>2018-08-29 - v2.2 - 社交摘要加入多人约会事件，并说明多 NPC 事件</li>
+<li>2018-08-20 - v2.1.2 - 修正水滴鱼拼写；改进输入校验</li>
+<li>2018-08-12 - v2.1.1 - 再次修复钓鱼计数（珍珠）</li>
+<li>2018-08-12 - v2.1 - 多人存档中可切换显示各玩家的结果</li>
+<li>2018-08-11 - v2.0.2 - 修复与秘密纸条相关的钓鱼计数</li>
+<li>2018-06-25 - v2.0.1 - 检查烹饪结果和 NPC 数据的合理性</li>
+<li>2018-06-06 - v2.0 - 所有相关版块支持多人游戏</li>
+<li>2018-05-26 - v1.9.7 - 修复秘密纸条奖励</li>
+<li>2018-05-24 - v1.9.6 - 秘密纸条奖励进度；网站图标；配偶初始友谊上限改为星之果实门槛</li>
+<li>2018-05-21 - v1.9.5 - 绕过多人存档的矿井层数异常；对峙事件后显示“生气”状态</li>
+<li>2018-05-14 - v1.9.4 - 修复上次更新弄坏的 1.2 版任务完成统计</li>
+<li>2018-05-12 - v1.9.3 - 任务完成统计只看房主</li>
+<li>2018-05-10 - v1.9.2 - 好感状态，包括对 1.2 版的“推测”</li>
+<li>2018-05-04 - v1.9.1 - 进一步支持 1.3 版新功能（进行中）</li>
+<li>2018-05-01 - v1.9 - 初步支持 1.3 版（修复好感度解析）；新内容稍后支持</li>
+<li>2018-04-14 - v1.8 - 博物馆摘要新增生锈的钥匙计数；细节排版调整</li>
+<li>2018-03-09 - v1.7 - 社交好感摘要新增“心事件”</li>
+<li>2018-02-07 - v1.6 - 社交摘要加入维基链接；技能等级显示更多信息</li>
+<li>2018-01-29 - v1.5 - 社交版块新增完整好感点数摘要</li>
+<li>2017-09-10 - v1.4 - 修复小问题</li>
+<li>2017-06-28 - v1.3 - 右侧新增导航链接（载入存档后才显示）</li>
+<li>2017-06-27 - v1.2 - 社区中心收集包和 Joja 申请书进度</li>
+<li>2017-06-23 - v1.1 - 仍需物品清单加入维基链接</li>
+<li>2017-06-22 - v1.0 - 首次发布</li>
+</ul>
+</div>
+</div>
+
+<div id="footer" class="panel">
+MouseyPounds 制作的星露谷工具（英文原版）：<a href="https://mouseypounds.github.io/stardew-checkup/">Stardew Checkup</a> ·
+<a href="https://mouseypounds.github.io/stardew-predictor/">Stardew Predictor</a> ·
+<a href="https://mouseypounds.github.io/stardew-fair-helper/">Stardew Fair Helper</a>
+<br />
+其他星露谷资源：<a href="https://stardewvalley.net/">官网</a> ·
+<a href="https://store.steampowered.com/app/413150/Stardew_Valley/">Steam 页面</a> ·
+<a href="https://www.gog.com/game/stardew_valley">GOG 页面</a> ·
+<a href="https://zh.stardewvalleywiki.com/">中文维基</a> ·
+<a href="https://forums.stardewvalley.net/index.php">论坛</a> ·
+<a href="https://www.reddit.com/r/StardewValley">Reddit</a> ·
+<a href="https://discordapp.com/invite/StardewValley">Discord</a>
+<br />
+《星露谷物语》由 <a href="https://twitter.com/concernedape">ConcernedApe</a> 开发，并在大多数平台上自行发行。
+</div>
+</body>
+</html>

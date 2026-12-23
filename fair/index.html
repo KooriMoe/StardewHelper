@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<title>星露谷展览会助手</title>
+
+<meta charset="UTF-8" />
+<meta property="og:title" content="星露谷展览会助手" />
+<meta property="og:description" content="为《星露谷物语》星露谷展览会的农庄展览出谋划策：读取存档推荐最高分的物品组合，或根据所选物品计算得分。" />
+<meta name="description" content="为《星露谷物语》星露谷展览会的农庄展览出谋划策：读取存档推荐最高分的物品组合，或根据所选物品计算得分。" />
+<meta property="og:image" content="https://mouseypounds.github.io/stardew-fair-helper/og-embed-image.png" />
+<meta property="twitter:image" content="https://mouseypounds.github.io/stardew-fair-helper/og-embed-image.png" />
+<meta name="theme-color" content="#fff3dc">
+<meta name="author" content="MouseyPounds" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+<link rel="stylesheet" type="text/css" href="./select2.css" />
+<link rel="stylesheet" type="text/css" href="./stardew-fair-helper.css?v=3.0-zh1" />
+<link rel="stylesheet" type="text/css" href="../shared/theme.css" />
+<link rel="icon" type="image/png" href="./favicon_f.png" />
+
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
+<script>window.jQuery || document.write('<script src="./jquery-3.2.1.min.js"><\/script>')</script>
+<script src="./select2.min.js"></script>
+<script src="../shared/sdv-zh.js"></script>
+<script src="./stardew-fair-helper.js?v=3.0-zh1"></script>
+
+</head>
+<body>
+<nav class="sdv-nav">
+<a class="sdv-nav-home" href="../index.html">星露谷物语助手</a>
+<a href="../checkup/index.html">存档体检</a>
+<a href="../fair/index.html" aria-current="page">展览会助手</a>
+<a href="../predictor/index.html">预测器</a>
+</nav>
+
+<div id="header" class="panel">
+<h1>星露谷展览会助手</h1>
+<h2 id="sec_about">关于</h2>
+<p>这个工具帮你准备<a href="http://stardewvalley.net/">《星露谷物语》</a>秋季星露谷展览会上的农庄展览：既能计算手动选择的物品能得多少分，也能扫描存档，推荐得分最高的物品组合。分析存档时也会计入模组物品，但它们一般无法在菜单中选择。菜单收录了 1.5 版及之前的全部物品。<span class="note">注意：使用本工具可能会剧透部分新内容。</span></p>
+<p>本页是 MouseyPounds 所作 Stardew Fair Helper 的简体中文版，原版使用 JavaScript 编写，基于 <a href="https://jquery.com/">jQuery</a> 和 <a href="https://select2.org/">Select2</a>，托管于 <a href="https://mouseypounds.github.io/stardew-fair-helper/">GitHub Pages</a>，源代码见 <a href="https://github.com/MouseyPounds/stardew-fair-helper">GitHub 仓库</a>。原作者在 <a href="https://community.playstarbound.com/threads/webapp-stardew-fair-helper-make-the-best-grange-display.149849/">Chucklefish 论坛的帖子</a>中收集错误报告和建议（英文）。</p>
+</div>
+
+<div id="input-container" class="panel">
+<h2 id="sec_save_file">存档文件</h2>
+<p>选择存档，即可推荐展览用的物品：</p>
+<p class="file-pick"><label class="file-btn"><input type="file" id="file_select" />选择存档文件</label> <span id="file_name">未选择文件</span></p>
+<p>请选择以农夫名（或农场名）加数字 ID 命名的完整存档文件（如 <span class="path">Fred_148093307</span>），不要选 <span class="path">SaveGameInfo</span>，它缺少所需的信息。</p>
+<p>默认存档位置：</p>
+<ul>
+<li>Windows：<span class="path">%AppData%\StardewValley\Saves\</span></li>
+<li>macOS 与 Linux：<span class="path">~/.config/StardewValley/Saves/</span></li>
+</ul>
+</div>
+
+<div id="progress-container" class="panel">
+<h2 id="sec_working">读取中…</h2>
+<progress id="progress" value="0" max="100"></progress>
+</div>
+
+<div id="form-container" class="panel">
+<h2 id="sec_form">物品选择</h2>
+<p>读取存档后这里会自动填好，也可以手动修改来尝试其他组合，或者不读存档直接使用。分析多人存档时，默认所有玩家都在线，并计入所有玩家的职业。手动勾选职业时会遵循游戏的前置要求（例如勾选“垂钓者”会同时勾选“渔夫”）。</p>
+<p>幸运紫色短裤无法选择，推荐时也会被忽略，因为它会触发<a href="https://zh.stardewvalleywiki.com/%E6%98%9F%E9%9C%B2%E8%B0%B7%E5%B1%95%E8%A7%88%E4%BC%9A">固定奖励的特殊结果</a>。</p>
+
+<div id="checkbox_div">
+<fieldset id="profit_margin_set" class="checkboxes">
+<legend>农场设置</legend>
+<label for="profit_margin">利润率</label>
+<input type="number" id="profit_margin" name="profit_margin" value="1.00" min="0" max="1" step="0.25" class="number">
+</fieldset>
+<fieldset id="perks_farming" class="checkboxes">
+<legend>耕种</legend>
+<label><input type="checkbox" name="perk_0" value="Rancher" class="perk"> 畜牧人 <span class="lvl">5 级</span></label>
+<label><input type="checkbox" name="perk_1" value="Tiller" class="perk"> 农耕人 <span class="lvl">5 级</span></label>
+<label><input type="checkbox" name="perk_4" value="Artisan" class="perk"> 工匠 <span class="lvl">10 级</span></label>
+</fieldset>
+<fieldset id="perks_fishing" class="checkboxes">
+<legend>钓鱼</legend>
+<label><input type="checkbox" name="perk_6" value="Fisher" class="perk"> 渔夫 <span class="lvl">5 级</span></label>
+<label><input type="checkbox" name="perk_8" value="Angler" class="perk"> 垂钓者 <span class="lvl">10 级</span></label>
+</fieldset>
+<fieldset id="perks_foraging" class="checkboxes">
+<legend>采集</legend>
+<label><input type="checkbox" name="perk_12" value="Forester" class="perk"> 护林人 <span class="lvl">5 级</span></label>
+<label><input type="checkbox" name="perk_15" value="Tapper" class="perk"> 萃取者 <span class="lvl">10 级</span></label>
+</fieldset>
+<fieldset id="perks_mining" class="checkboxes">
+<legend>采矿</legend>
+<label><input type="checkbox" name="perk_20" value="Blacksmith" class="perk"> 铁匠 <span class="lvl">10 级</span></label>
+<label><input type="checkbox" name="perk_23" value="Gemologist" class="perk"> 宝石专家 <span class="lvl">10 级</span></label>
+</fieldset>
+<fieldset id="perks_event" class="checkboxes">
+<legend>特殊事件加成</legend>
+<label><input type="checkbox" name="event_2120303" value="BearsKnowledge" class="perk"> 熊的知识</label>
+<label><input type="checkbox" name="event_3910979" value="SpringOnionMastery" class="perk"> 青葱技术</label>
+</fieldset>
+</div>
+<div id="item_entry">
+</div>
+</div>
+
+<div id="output-container" class="panel">
+<h2 id="sec_results">预计得分</h2>
+<div id="score_summary"><p class="score-empty">读取存档或在上方选择物品后显示得分。</p></div>
+<div id="debug"> </div>
+</div>
+
+<div id="changelog" class="panel">
+<noscript><span class="error">需要启用 JavaScript 才能使用星露谷展览会助手。</span></noscript>
+<h2 id="sec_changelog">更新日志</h2>
+<ul>
+<li>2020-12-28 · v3.0 · 支持《星露谷物语》1.5</li>
+<li>2020-07-24 · v2.0.1 · 更新页脚的论坛链接</li>
+<li>2019-11-26 · v2.0 · 支持《星露谷物语》1.4</li>
+<li>2019-06-12 · v1.1.2 · 修复部分物品堆叠被忽略的问题</li>
+<li>2019-02-12 · v1.1.1 · 修复利润率解析错误</li>
+<li>2019-01-30 · v1.1 · 改进对 iOS 存档的支持</li>
+<li>2018-12-15 · v1.0.1 · 改进模组物品的处理</li>
+<li>2018-11-02 · v1.0 · 首次发布</li>
+</ul>
+</div>
+
+<div id="footer" class="panel">
+MouseyPounds 的星露谷工具（英文原版）：<a href="https://mouseypounds.github.io/stardew-checkup/">存档体检</a> ·
+<a href="https://mouseypounds.github.io/stardew-predictor/">预测器</a> ·
+<a href="https://mouseypounds.github.io/stardew-fair-helper/">展览会助手</a>
+<br />
+其他资源：<a href="http://stardewvalley.net/">官网</a> ·
+<a href="http://store.steampowered.com/app/413150/Stardew_Valley/">Steam 商店页</a> ·
+<a href="https://www.gog.com/game/stardew_valley">GOG 商店页</a> ·
+<a href="https://zh.stardewvalleywiki.com/">中文 Wiki</a> ·
+<a href="https://forums.stardewvalley.net/index.php">官方论坛</a> ·
+<a href="https://www.reddit.com/r/StardewValley">Reddit 社区</a> ·
+<a href="https://discordapp.com/invite/StardewValley">Discord</a>
+<br />
+《星露谷物语》由 <a href="http://twitter.com/concernedape">ConcernedApe</a> 开发，并在大多数平台上自行发行。
+</div>
+</body>
+</html>

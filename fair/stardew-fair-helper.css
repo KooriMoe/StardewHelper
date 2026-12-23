@@ -1,0 +1,270 @@
+/* stardew-fair-helper.css
+ * Layout for the Fair Helper. Colors, fonts, panels, links and base form controls come from
+ * ../shared/theme.css, which is loaded after this file.
+ */
+
+#input-container { display: none; }
+#progress-container { display: none; }
+.initial_hide { display: none; }
+.pts, .strong { font-weight: 700; }
+
+h3.form_header { margin: 16px 0 6px; }
+
+/* Save file picker: a themed button with the file name beside it */
+.file-pick { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; }
+.file-btn {
+	position: relative;
+	display: inline-block;
+	padding: 6px 16px;
+	color: #fff;
+	background: var(--wood);
+	border-radius: 8px;
+	font-weight: 600;
+	cursor: pointer;
+}
+.file-btn:hover { background: var(--accent); }
+.file-btn:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
+.file-btn input[type="file"] {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	opacity: 0;
+	overflow: hidden;
+}
+#file_name { color: var(--ink-soft); word-break: break-all; }
+
+/* Farm settings and perks: a responsive grid of fieldsets */
+#checkbox_div {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+	gap: 10px;
+	margin: 12px 0 4px;
+}
+#checkbox_div fieldset {
+	margin: 0;
+	background: rgba(255, 255, 255, .35);
+}
+#checkbox_div label {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	padding: 1px 0;
+	cursor: pointer;
+}
+#checkbox_div .lvl {
+	margin-left: auto;
+	color: var(--muted);
+	font-size: .85em;
+}
+#profit_margin_set label { display: block; margin-bottom: 4px; }
+#profit_margin { width: 6.5em; }
+
+/* Item rows: number | item | quality | category | points | location */
+.item-head, .item-row {
+	display: grid;
+	grid-template-columns: 1.8em minmax(12em, 2.2fr) 6.5em 7.5em 4.8em minmax(9em, 2fr);
+	align-items: center;
+	gap: 8px;
+}
+.item-head {
+	padding: 0 10px 2px;
+	color: var(--ink-soft);
+	font-size: .85em;
+	font-weight: 600;
+}
+.item-row {
+	padding: 5px 10px;
+	border-radius: 10px;
+}
+.item-row:nth-of-type(odd) { background: rgba(251, 229, 189, .6); }
+.item-num {
+	color: var(--wood);
+	font-weight: 700;
+	text-align: center;
+}
+.item-cell, .qual-cell { min-width: 0; }
+
+/* Read-only result fields look like text, not inputs */
+#item_entry input[type="text"]:disabled {
+	min-width: 0;
+	width: 100%;
+	padding: 4px 0;
+	color: var(--ink);
+	background: transparent;
+	border: none;
+	opacity: 1;
+	text-overflow: ellipsis;
+	-webkit-text-fill-color: currentColor;
+}
+#item_entry input.item_pts:disabled { color: var(--wood-dark); font-weight: 700; }
+#item_entry input.location:disabled { color: var(--ink-soft); font-size: .88em; }
+
+@media (max-width: 760px) {
+	.item-head { display: none; }
+	.item-row {
+		grid-template-columns: 1.5em 6.5em minmax(0, 1fr) 4em;
+		grid-template-areas:
+			"num item item item"
+			"num qual cat  pts"
+			"num loc  loc  loc";
+		row-gap: 4px;
+		padding: 8px;
+	}
+	.item-num { grid-area: num; align-self: start; padding-top: 6px; }
+	.item-cell { grid-area: item; }
+	.qual-cell { grid-area: qual; }
+	#item_entry input.category { grid-area: cat; }
+	#item_entry input.item_pts { grid-area: pts; text-align: right; }
+	#item_entry input.location { grid-area: loc; }
+}
+
+/* Select2, matched to the theme */
+.select2-container { font-family: var(--font); font-size: .95em; }
+.select2-container--default .select2-selection--single {
+	height: 34px;
+	background: #fffaf0;
+	border: 2px solid var(--wood);
+	border-radius: 8px;
+}
+.select2-container--default .select2-selection--single .select2-selection__rendered {
+	padding-left: 10px;
+	padding-right: 24px;
+	color: var(--ink);
+	line-height: 30px;
+}
+.select2-container--default .select2-selection--single .select2-selection__arrow {
+	height: 30px;
+	right: 3px;
+}
+.select2-container--default .select2-selection--single .select2-selection__arrow b {
+	border-color: var(--wood) transparent transparent transparent;
+}
+.select2-container--default.select2-container--open .select2-selection--single .select2-selection__arrow b {
+	border-color: transparent transparent var(--wood) transparent;
+}
+.select2-container--default.select2-container--focus .select2-selection--single,
+.select2-container--default.select2-container--open .select2-selection--single {
+	border-color: var(--accent);
+}
+.select2-dropdown {
+	color: var(--ink);
+	background: #fffaf0;
+	border: 2px solid var(--accent);
+	border-radius: 8px;
+	box-shadow: 0 8px 20px rgba(60, 35, 10, .18);
+	overflow: hidden;
+}
+.select2-container--default .select2-search--dropdown .select2-search__field {
+	padding: 5px 8px;
+	border: 2px solid rgba(138, 75, 20, .45);
+	border-radius: 6px;
+	font: inherit;
+}
+.select2-container--default .select2-search--dropdown .select2-search__field:focus {
+	border-color: var(--accent);
+	outline: none;
+}
+.select2-results__option { padding: 5px 10px; }
+.select2-container--default .select2-results > .select2-results__options { max-height: 320px; }
+.select2-container--default .select2-results__group {
+	padding: 5px 10px;
+	color: var(--wood-dark);
+	background: var(--paper-deep);
+	font-weight: 700;
+}
+.select2-container--default .select2-results__option .select2-results__option { padding-left: 18px; }
+.select2-container--default .select2-results__option[aria-selected=true] { background: var(--paper-deep); }
+.select2-container--default .select2-results__option--highlighted[aria-selected] {
+	color: #fff;
+	background: var(--wood);
+}
+.select2-container--default .select2-results__message { color: var(--muted); }
+
+/* Score summary */
+.score-empty { color: var(--ink-soft); }
+.score-card {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 12px 18px;
+	margin: 6px 0 14px;
+	padding: 12px 16px;
+	background: #fffaf0;
+	border: 2px solid var(--wood);
+	border-left-width: 10px;
+	border-radius: 12px;
+}
+.score-card.place-1 { border-color: #d9a21b; }
+.score-card.place-2 { border-color: #9aa4ad; }
+.score-card.place-3 { border-color: #b8703a; }
+.score-card.place-4 { border-color: var(--muted); }
+.score-big {
+	color: var(--wood-dark);
+	font-size: 1.1em;
+	font-weight: 700;
+	white-space: nowrap;
+}
+.score-num {
+	margin-right: 2px;
+	font-size: 2.4em;
+	line-height: 1;
+}
+.score-text { flex: 1 1 260px; }
+.score-text p { margin: 2px 0; }
+.score-text .pts { color: var(--wood-dark); }
+.score-next { color: var(--ink-soft); }
+
+/* Scoring details table */
+table.output {
+	width: 100%;
+	max-width: 680px;
+	background: #fffaf0;
+	border: 2px solid var(--wood);
+	border-radius: 10px;
+	border-collapse: separate;
+	border-spacing: 0;
+	overflow: hidden;
+}
+table.output th, table.output td {
+	padding: 6px 12px;
+	text-align: center;
+}
+table.output thead th {
+	color: #ffe9c4;
+	background: var(--wood-dark);
+}
+table.output td { border-top: 1px solid rgba(138, 75, 20, .16); }
+table.output tbody tr:nth-child(even) td { background: rgba(251, 229, 189, .5); }
+table.output td.slot { width: 4.5em; color: var(--ink-soft); white-space: nowrap; }
+table.output td.name { text-align: left; }
+table.output td:last-child { width: 4em; font-weight: 700; }
+table.output tr.empty td { color: var(--muted); }
+table.output tr.sum td { background: var(--paper-deep); text-align: left; }
+table.output tr.sum td:last-child { text-align: center; }
+table.output th.total {
+	color: #fff;
+	background: var(--accent);
+	font-size: 1.05em;
+}
+table.output th.total:first-child { text-align: left; }
+
+.qual {
+	display: inline-block;
+	margin-left: 8px;
+	padding: 0 7px;
+	border-radius: 999px;
+	color: #fff;
+	font-size: .78em;
+	line-height: 1.6;
+	vertical-align: 1px;
+}
+.qual-0 { color: var(--ink-soft); background: rgba(138, 131, 120, .2); }
+.qual-1 { background: #8d98a3; }
+.qual-2 { background: #c8921a; }
+.qual-4 { background: #8a4fc0; }
+
+@media (max-width: 640px) {
+	table.output th, table.output td { padding: 5px 7px; }
+	table.output td.slot { width: auto; }
+	.score-num { font-size: 2em; }
+}

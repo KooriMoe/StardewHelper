@@ -1,0 +1,28 @@
+# macOS
+.DS_Store
+._*
+
+# Windows
+Thumbs.db
+desktop.ini
+
+# Editors
+.vscode/
+.idea/
+*.swp
+
+# Claude Code
+.claude/settings.local.json
+
+# Logs and scratch files
+*.log
+temp/
+
+# Stardew Valley saves used for testing
+SaveGameInfo
+SaveGameInfo_old
+*_[0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9]
+*_[0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9]_old
+
+# Archives of the site
+*.zip
