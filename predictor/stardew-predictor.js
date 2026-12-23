@@ -148,7 +148,7 @@ window.onload = function () {
 
 	// Header of a search result table: 「term」 over the next/first N units.
 	function zhSearchTitle(term, fromStart, amount, unit) {
-		return '“' + term + '”的搜索结果（' + (fromStart ? '从头起 ' : '从现在起 ') + amount + ' ' + unit + '）';
+		return '“' + term + '”的搜索结果（' + (fromStart ? '从头算起 ' : '往后 ') + amount + ' ' + unit + '）';
 	}
 
 	// Link on the Chinese wiki for a page given by its Chinese title.
@@ -3984,7 +3984,7 @@ window.onload = function () {
 			return parts.join('，');
 		};
 		var yesNo = function (flag, yes, no) { return flag ? yes : '<span class="flag-no">' + no + '</span>'; };
-		output += '<h3>存档摘要</h3><p>以下是预测所需的存档信息；被<a href="#advanced_usage">网址参数</a>覆盖的项目标有星号（*）。</p>';
+		output += '<h3>存档摘要</h3><p>带 * 的数值来自<a href="#advanced_usage">网址参数</a>。</p>';
 		output += '<table class="summary"><tr><td>';
 		output += '<span class="result">' + star(wasChanged.gameID) + '游戏 ID：' + save.gameID + '</span><br/>';
 		output += '<span class="result">' + star(wasChanged.version) + '游戏版本：' + save.version + '</span><br/>';
@@ -4806,7 +4806,7 @@ window.onload = function () {
 			$('#cart-prev-week').prop("disabled", true);
 			$('#cart-next-week').prop("disabled", true);
 			$('#cart-next-year').prop("disabled", true);
-			$('#cart-reset').html("清除搜索并重置");
+			$('#cart-reset').html("清除搜索");
 			// Note we are using the regexp matcher due to wanting to ignore case. The table header references offset still
 			// so that it appears exactly as was typed in by the user.
 			searchTerm = new RegExp(offset, "i");
@@ -5165,7 +5165,7 @@ window.onload = function () {
 			$('#cart-prev-week').prop("disabled", true);
 			$('#cart-next-week').prop("disabled", true);
 			$('#cart-next-year').prop("disabled", true);
-			$('#cart-reset').html("清除搜索并重置");
+			$('#cart-reset').html("清除搜索");
 			// Note we are using the regexp matcher due to wanting to ignore case. The table header references offset still
 			// so that it appears exactly as was typed in by the user.
 			searchTerm = new RegExp(offset, "i");
@@ -5620,7 +5620,7 @@ window.onload = function () {
 			$('#krobus-prev-week').prop("disabled", true);
 			$('#krobus-next-week').prop("disabled", true);
 			$('#krobus-next-year').prop("disabled", true);
-			$('#krobus-reset').html("清除搜索并重置");
+			$('#krobus-reset').html("清除搜索");
 			// Note we are using the regexp matcher due to wanting to ignore case. The table header references offset still
 			// so that it appears exactly as was typed in by the user.
 			searchTerm = new RegExp(offset, "i");
@@ -5784,7 +5784,7 @@ window.onload = function () {
 			$('#sandy-prev-week').prop("disabled", true);
 			$('#sandy-next-week').prop("disabled", true);
 			$('#sandy-next-year').prop("disabled", true);
-			$('#sandy-reset').html("清除搜索并重置");
+			$('#sandy-reset').html("清除搜索");
 			// Note we are using the regexp matcher due to wanting to ignore case. The table header references offset still
 			// so that it appears exactly as was typed in by the user.
 			searchTerm = new RegExp(offset, "i");
@@ -5974,7 +5974,7 @@ window.onload = function () {
 			$('#geode-prev').prop("disabled", true);
 			$('#geode-next').prop("disabled", true);
 			$('#geode-next-100').prop("disabled", true);
-			$('#geode-reset').html("清除搜索并重置");
+			$('#geode-reset').html("清除搜索");
 			// Note we are using the regexp matcher due to wanting to ignore case. The table header references offset still
 			// so that it appears exactly as was typed in by the user.
 			searchTerm = new RegExp(offset, "i");
@@ -6018,7 +6018,7 @@ window.onload = function () {
 					} else {
 						rng = new CSRandom(getRandomSeed(numCracked, save.gameID/2, 0));
 						rngTrove = new CSRandom(getRandomSeed(numCracked, save.gameID/2, 0));
-						$('#geode-note').html('提示：未找到玩家，1.6 及以上版本的预测不可靠。');
+						$('#geode-note').html('缺少玩家信息，1.6 及以上版本的预测可能不准确。');
 					}
 				} else {
 					rng = new CSRandom(numCracked + save.gameID / 2);
@@ -6273,7 +6273,7 @@ window.onload = function () {
 					} else {
 						rng = new CSRandom(getRandomSeed(numCracked, save.gameID/2, 0));
 						rngTrove = new CSRandom(getRandomSeed(numCracked, save.gameID/2, 0));
-						$('#geode-note').html('提示：未找到玩家，1.6 及以上版本的预测不可靠。');
+						$('#geode-note').html('缺少玩家信息，1.6 及以上版本的预测可能不准确。');
 					}
 				} else {
 					rng = new CSRandom(numCracked + save.gameID / 2);
@@ -6518,7 +6518,7 @@ window.onload = function () {
 			$('#mystery-prev').prop("disabled", true);
 			$('#mystery-next').prop("disabled", true);
 			$('#mystery-next-100').prop("disabled", true);
-			$('#mystery-reset').html("清除搜索并重置");
+			$('#mystery-reset').html("清除搜索");
 			// Note we are using the regexp matcher due to wanting to ignore case. The table header references offset still
 			// so that it appears exactly as was typed in by the user.
 			searchTerm = new RegExp(offset, "i");
@@ -6554,7 +6554,7 @@ window.onload = function () {
 						rng = new CSRandom(getRandomSeed(numOpened, save.gameID/2, bigIntToSigned32(save.mp_ids[whichPlayer])/2));
 					} else {
 						rng = new CSRandom(getRandomSeed(numOpened, save.gameID/2, 0));
-						$('#mystery-note').html('提示：未找到玩家，1.6 及以上版本的预测不可靠。');
+						$('#mystery-note').html('缺少玩家信息，1.6 及以上版本的预测可能不准确。');
 					}
 					var i, j, prewarm_amount2 = rng.Next(1,10);
 					for (j = 0; j < prewarm_amount2; j++) {
@@ -6821,7 +6821,7 @@ window.onload = function () {
 						rng = new CSRandom(getRandomSeed(numOpened, save.gameID/2, bigIntToSigned32(save.mp_ids[whichPlayer])/2));
 					} else {
 						rng = new CSRandom(getRandomSeed(numOpened, save.gameID/2, 0));
-						$('#mystery-note').html('提示：未找到玩家，1.6 及以上版本的预测不可靠。');
+						$('#mystery-note').html('缺少玩家信息，1.6 及以上版本的预测可能不准确。');
 					}
 					
 					var i, j, prewarm_amount2 = rng.Next(1,10);
@@ -7053,7 +7053,7 @@ window.onload = function () {
 		if (isSearch && typeof(offset) !== 'undefined' && offset !== '') {
 			$('#train-prev').prop("disabled", true);
 			$('#train-next').prop("disabled", true);
-			$('#train-reset').html("清除搜索并重置");
+			$('#train-reset').html("清除搜索");
 		} else {
 			if (typeof(offset) === 'undefined') {
 				offset = 28 * Math.floor(save.daysPlayed/28);
@@ -7146,7 +7146,7 @@ window.onload = function () {
 		if (isSearch && typeof(offset) !== 'undefined' && offset !== '') {
 			$('#night-prev').prop("disabled", true);
 			$('#night-next').prop("disabled", true);
-			$('#night-reset').html("清除搜索并重置");
+			$('#night-reset').html("清除搜索");
 		} else {
 			if (typeof(offset) === 'undefined') {
 				offset = 28 * Math.floor(save.daysPlayed/28);
@@ -7285,7 +7285,7 @@ Object.keys(test).forEach(function(key, index) { if (test[key].s > 0 && test[key
 		if (isSearch && typeof(offset) !== 'undefined' && offset !== '') {
 			$('#crane-prev').prop("disabled", true);
 			$('#crane-next').prop("disabled", true);
-			$('#crane-reset').html("清除搜索并重置");
+			$('#crane-reset').html("清除搜索");
 		} else {
 			if (typeof(offset) === 'undefined') {
 				offset = 28 * Math.floor(save.daysPlayed/28);
@@ -7638,7 +7638,7 @@ Object.keys(test).forEach(function(key, index) { if (test[key].s > 0 && test[key
 						rng = new CSRandom(getRandomSeedFromBigInts(bigInt(timesEnchanted - 1), bigInt(save.gameID), save.mp_ids[whichPlayer]));
 					} else {
 						rng = new CSRandom(getRandomSeed(timesEnchanted - 1, save.gameID, 0));
-						$('#enchant-note').html('提示：未找到玩家，1.6 及以上版本的预测不可靠。');
+						$('#enchant-note').html('缺少玩家信息，1.6 及以上版本的预测可能不准确。');
 					}
 				} else {
 					rng = new CSRandom(timesEnchanted + save.gameID - 1);
@@ -7749,7 +7749,7 @@ Object.keys(test).forEach(function(key, index) { if (test[key].s > 0 && test[key
 			rng;
 
 		if (compareSemVer(save.version, "1.5") < 0) {
-			$('#gembirds-note').html("1.5 之前的版本没有姜岛和宝石鸟，此预测无意义。");
+			$('#gembirds-note').html("姜岛和宝石鸟从 1.5 开始才有。");
 		} else {
 			$('#gembirds-note').html('');
 		}
@@ -7836,7 +7836,7 @@ Object.keys(test).forEach(function(key, index) { if (test[key].s > 0 && test[key
 			$('#winterstar-note').html('');
 		} else {
 			forceOldLogic = true;
-			$('#winterstar-note').html('提示：未找到玩家，1.2 以上版本的预测不可靠。');
+			$('#winterstar-note').html('缺少玩家信息，1.2 以上版本的预测可能不准确。');
 		}
 
 		output += '<table class="output"><thead><tr><th colspan = "4">第' + year + '年</th></tr>';
@@ -8057,7 +8057,7 @@ Object.keys(test).forEach(function(key, index) { if (test[key].s > 0 && test[key
 				for (player = 0; player < save.mp_ids.length; player++) {
 					save.gender[player] = 'Female';
 				}
-				$('#makeover-note').html('警告：无法确定玩家性别，将全部按女性处理。用当前版本的游戏重新存档后，造型预测会更准确。');
+				$('#makeover-note').html('存档中没有玩家性别信息，造型按女性计算。使用新版游戏重新存档后，预测会更准确。');
 			}
 
 			for (player = 0; player < save.mp_ids.length; player++) {
@@ -8094,7 +8094,7 @@ Object.keys(test).forEach(function(key, index) { if (test[key].s > 0 && test[key
 				output += '</tr>';
 			}
 		} else {
-			$('#makeover-note').html('提示：未找到玩家。摊主预测可能不可靠，无法预测仙人掌，造型只能显示通用结果。');
+			$('#makeover-note').html('缺少玩家信息，摊主预测可能不准确，仙人掌无法预测，造型仅显示通用款。');
 			output += '<tr class="' + tclass + '"><td>免费仙人掌</td><td colspan="3">未找到玩家，无法预测</td></tr>';
 			var outfit = [ [], [] ];
 			for (var d = 0; d < 3; d++) {
@@ -8436,7 +8436,7 @@ Object.keys(test).forEach(function(key, index) { if (test[key].s > 0 && test[key
 			$('#book-prev-month').prop("disabled", true);
 			$('#book-next-month').prop("disabled", true);
 			$('#book-prev-year').prop("disabled", true);
-			$('#book-reset').html("清除搜索并重置");
+			$('#book-reset').html("清除搜索");
 			var searchTerm = new RegExp(offset, "i");
 			var searchStart = ($('#book-search-all').prop('checked')) ? 0 : 7 * Math.floor((save.daysPlayed - 1) / 7);
 			var searchEnd = 112 * $('#book-search-range').val();
@@ -8765,7 +8765,7 @@ Object.keys(test).forEach(function(key, index) { if (test[key].s > 0 && test[key
 			$('#prize-prev').prop("disabled", true);
 			$('#prize-next').prop("disabled", true);
 			$('#prize-next-100').prop("disabled", true);
-			$('#prize-reset').html("清除搜索并重置");
+			$('#prize-reset').html("清除搜索");
 			var searchTerm = new RegExp(offset, "i");
 			var searchStart = Math.max(1, ($('#prize-search-all').prop('checked')) ? 1 : save.mysteryBoxesOpened[0]);
 			var searchEnd = parseInt($('#prize-search-range').val()) + searchStart;
@@ -8850,7 +8850,7 @@ Object.keys(test).forEach(function(key, index) { if (test[key].s > 0 && test[key
 				rng = new CSRandom(getRandomSeedFromBigInts(bigInt(save.gameID), save.mp_ids[whichPlayer]));
 			} else {
 				rng = new CSRandom(getRandomSeed(save.gameID, 0));
-				$('#prize-note').html('提示：未找到玩家，预测不可靠。');
+				$('#prize-note').html('缺少玩家信息，预测可能不准确。');
 			}
 			// This RNG call is reseeded every time so there is only 1 roll.
 			var randRoll = rng.NextDouble();
@@ -8971,7 +8971,7 @@ Object.keys(test).forEach(function(key, index) { if (test[key].s > 0 && test[key
 			$('#raccoon-prev').prop("disabled", true);
 			$('#raccoon-next').prop("disabled", true);
 			$('#raccoon-next-50').prop("disabled", true);
-			$('#raccoon-reset').html("清除搜索并重置");
+			$('#raccoon-reset').html("清除搜索");
 			var searchTerm = new RegExp(offset, "i");
 			var searchStart = Math.max(1, ($('#raccoon-search-all').prop('checked')) ? 1 : save.mysteryBoxesOpened[0]);
 			var searchEnd = parseInt($('#raccoon-search-range').val()) + searchStart;
@@ -9277,7 +9277,7 @@ Object.keys(test).forEach(function(key, index) { if (test[key].s > 0 && test[key
 			$('#progress-container').hide();
 			$('#output-container').show();
 		} catch(error) {
-			var message = "<h3>存档读取失败</h3><p>无法处理这个存档，可能是本工具的问题。详细信息如下：</p>";
+			var message = "<h3>存档读取失败</h3><p>请确认选的是完整的存档文件。错误信息：</p>";
 			$('#parse-error').html(message + '<p class="code">' + error + '<br/>' + error.stack + '</p>');
 		}
 		return;
@@ -9316,14 +9316,14 @@ Object.keys(test).forEach(function(key, index) { if (test[key].s > 0 && test[key
 				try {
 					xmlDoc = $.parseXML(pako.inflate(e.target.result, { to: 'string' }));
 				} catch(error) {
-					var message = "<h3>存档读取失败</h3><p>无法处理这个存档，可能是本工具的问题。详细信息如下：</p>";
+					var message = "<h3>存档读取失败</h3><p>请确认选的是完整的存档文件。错误信息：</p>";
 					$('#parse-error').html(message + '<p class="code">' + error + '<br/>' + error.stack + '</p>');
 				}
 			} else {
 				try {
 					xmlDoc = $.parseXML(e.target.result);
 				} catch(error) {
-					var message = "<h3>存档读取失败</h3><p>无法处理这个存档，可能是本工具的问题。详细信息如下：</p>";
+					var message = "<h3>存档读取失败</h3><p>请确认选的是完整的存档文件。错误信息：</p>";
 					$('#parse-error').html(message + '<p class="code">' + error + '<br/>' + error.stack + '</p>');
 				}
 			}

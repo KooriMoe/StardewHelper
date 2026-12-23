@@ -5,8 +5,8 @@
 
 <meta charset="UTF-8" />
 <meta property="og:title" content="星露谷展览会助手" />
-<meta property="og:description" content="为《星露谷物语》星露谷展览会的农庄展览出谋划策：读取存档推荐最高分的物品组合，或根据所选物品计算得分。" />
-<meta name="description" content="为《星露谷物语》星露谷展览会的农庄展览出谋划策：读取存档推荐最高分的物品组合，或根据所选物品计算得分。" />
+<meta property="og:description" content="为星露谷展览会挑选得分最高的农庄展品，也可手动搭配并计算得分。" />
+<meta name="description" content="为星露谷展览会挑选得分最高的农庄展品，也可手动搭配并计算得分。" />
 <meta property="og:image" content="https://mouseypounds.github.io/stardew-fair-helper/og-embed-image.png" />
 <meta property="twitter:image" content="https://mouseypounds.github.io/stardew-fair-helper/og-embed-image.png" />
 <meta name="theme-color" content="#fff3dc">
@@ -14,7 +14,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
 <link rel="stylesheet" type="text/css" href="./select2.css" />
-<link rel="stylesheet" type="text/css" href="./stardew-fair-helper.css?v=3.0-zh1" />
+<link rel="stylesheet" type="text/css" href="./stardew-fair-helper.css?v=3.0-zh2" />
 <link rel="stylesheet" type="text/css" href="../shared/theme.css" />
 <link rel="icon" type="image/png" href="./favicon_f.png" />
 
@@ -22,7 +22,7 @@
 <script>window.jQuery || document.write('<script src="./jquery-3.2.1.min.js"><\/script>')</script>
 <script src="./select2.min.js"></script>
 <script src="../shared/sdv-zh.js"></script>
-<script src="./stardew-fair-helper.js?v=3.0-zh1"></script>
+<script src="./stardew-fair-helper.js?v=3.0-zh2"></script>
 
 </head>
 <body>
@@ -36,19 +36,19 @@
 <div id="header" class="panel">
 <h1>星露谷展览会助手</h1>
 <h2 id="sec_about">关于</h2>
-<p>这个工具帮你准备<a href="http://stardewvalley.net/">《星露谷物语》</a>秋季星露谷展览会上的农庄展览：既能计算手动选择的物品能得多少分，也能扫描存档，推荐得分最高的物品组合。分析存档时也会计入模组物品，但它们一般无法在菜单中选择。菜单收录了 1.5 版及之前的全部物品。<span class="note">注意：使用本工具可能会剧透部分新内容。</span></p>
-<p>本页是 MouseyPounds 所作 Stardew Fair Helper 的简体中文版，原版使用 JavaScript 编写，基于 <a href="https://jquery.com/">jQuery</a> 和 <a href="https://select2.org/">Select2</a>，托管于 <a href="https://mouseypounds.github.io/stardew-fair-helper/">GitHub Pages</a>，源代码见 <a href="https://github.com/MouseyPounds/stardew-fair-helper">GitHub 仓库</a>。原作者在 <a href="https://community.playstarbound.com/threads/webapp-stardew-fair-helper-make-the-best-grange-display.149849/">Chucklefish 论坛的帖子</a>中收集错误报告和建议（英文）。</p>
+<p>为<a href="https://stardewvalley.net/">《星露谷物语》</a>秋季的星露谷展览会搭配农庄展品：可从存档中选出得分最高的九件，也可手动选择物品计算得分。</p>
+<p>物品列表收录到 1.5 版，存档中的模组物品也会参与推荐。<span class="note">列表含剧透。</span></p>
+<p>汉化自 MouseyPounds 的 <a href="https://mouseypounds.github.io/stardew-fair-helper/">Stardew Fair Helper</a>（<a href="https://github.com/MouseyPounds/stardew-fair-helper">源码</a>）。原版的问题与建议可发至 <a href="https://community.playstarbound.com/threads/webapp-stardew-fair-helper-make-the-best-grange-display.149849/">Chucklefish 论坛</a>（英文）。</p>
 </div>
 
 <div id="input-container" class="panel">
 <h2 id="sec_save_file">存档文件</h2>
-<p>选择存档，即可推荐展览用的物品：</p>
 <p class="file-pick"><label class="file-btn"><input type="file" id="file_select" />选择存档文件</label> <span id="file_name">未选择文件</span></p>
-<p>请选择以农夫名（或农场名）加数字 ID 命名的完整存档文件（如 <span class="path">Fred_148093307</span>），不要选 <span class="path">SaveGameInfo</span>，它缺少所需的信息。</p>
-<p>默认存档位置：</p>
+<p>存档文件名类似 <span class="path">Fred_148093307</span>，不是 <span class="path">SaveGameInfo</span>。</p>
+<p>存档位置：</p>
 <ul>
 <li>Windows：<span class="path">%AppData%\StardewValley\Saves\</span></li>
-<li>macOS 与 Linux：<span class="path">~/.config/StardewValley/Saves/</span></li>
+<li>macOS 和 Linux：<span class="path">~/.config/StardewValley/Saves/</span></li>
 </ul>
 </div>
 
@@ -59,8 +59,7 @@
 
 <div id="form-container" class="panel">
 <h2 id="sec_form">物品选择</h2>
-<p>读取存档后这里会自动填好，也可以手动修改来尝试其他组合，或者不读存档直接使用。分析多人存档时，默认所有玩家都在线，并计入所有玩家的职业。手动勾选职业时会遵循游戏的前置要求（例如勾选“垂钓者”会同时勾选“渔夫”）。</p>
-<p>幸运紫色短裤无法选择，推荐时也会被忽略，因为它会触发<a href="https://zh.stardewvalleywiki.com/%E6%98%9F%E9%9C%B2%E8%B0%B7%E5%B1%95%E8%A7%88%E4%BC%9A">固定奖励的特殊结果</a>。</p>
+<p>多人存档会计入所有玩家的职业。幸运紫色短裤会触发<a href="https://zh.stardewvalleywiki.com/%E6%98%9F%E9%9C%B2%E8%B0%B7%E5%B1%95%E8%A7%88%E4%BC%9A">特殊结果</a>，不参与计算。</p>
 
 <div id="checkbox_div">
 <fieldset id="profit_margin_set" class="checkboxes">
@@ -101,12 +100,12 @@
 
 <div id="output-container" class="panel">
 <h2 id="sec_results">预计得分</h2>
-<div id="score_summary"><p class="score-empty">读取存档或在上方选择物品后显示得分。</p></div>
+<div id="score_summary"><p class="score-empty">暂无展品，请读取存档或选择物品。</p></div>
 <div id="debug"> </div>
 </div>
 
 <div id="changelog" class="panel">
-<noscript><span class="error">需要启用 JavaScript 才能使用星露谷展览会助手。</span></noscript>
+<noscript><span class="error">请先启用 JavaScript。</span></noscript>
 <h2 id="sec_changelog">更新日志</h2>
 <ul>
 <li>2020-12-28 · v3.0 · 支持《星露谷物语》1.5</li>

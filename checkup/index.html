@@ -5,13 +5,13 @@
 
 <meta charset="UTF-8" />
 <meta property="og:title" content="星露谷存档体检" />
-<meta property="og:description" content="读取《星露谷物语》存档，检查各项成就与里程碑的进度，并列出还缺什么。" />
-<meta name="description" content="读取《星露谷物语》存档，检查各项成就与里程碑的进度，并列出还缺什么。" />
+<meta property="og:description" content="查看星露谷物语存档的成就、收集包、完美度等进度，并列出未完成的内容。" />
+<meta name="description" content="查看星露谷物语存档的成就、收集包、完美度等进度，并列出未完成的内容。" />
 <meta name="theme-color" content="#fff3dc">
 <meta name="author" content="MouseyPounds" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-<link rel="stylesheet" type="text/css" href="./stardew-checkup.css?v=5.0.5-zh3" />
+<link rel="stylesheet" type="text/css" href="./stardew-checkup.css?v=5.0.5-zh4" />
 <link rel="stylesheet" type="text/css" href="../shared/theme.css" />
 <link rel="icon" type="image/png" href="./favicon_c.png" />
 
@@ -20,8 +20,8 @@
 <script src="https://cdn.jsdelivr.net/npm/js-cookie@2.2.1/src/js.cookie.min.js"></script>
 <script>window.Cookies || document.write('<script src="./js.cookie-2.2.1.min.js"><\/script>')</script>
 <script src="../shared/sdv-zh.js"></script>
-<script src="./checkup-guides.js?v=5.0.5-zh3"></script>
-<script src="./stardew-checkup.js?v=5.0.5-zh3"></script>
+<script src="./checkup-guides.js?v=5.0.5-zh4"></script>
+<script src="./stardew-checkup.js?v=5.0.5-zh4"></script>
 <script src="./pako.min.js"></script>
 
 </head>
@@ -42,34 +42,33 @@
 <div id="header" class="panel">
 <h1>星露谷存档体检</h1>
 <h2 id="sec_about">关于</h2>
-<p>这个工具读取<a href="https://stardewvalley.net/">《星露谷物语》</a>存档，检查各项成就与里程碑的进度，并列出还缺什么。目前可检查 46 项成就，以及爷爷的评价、姜岛升级、完美度、社交关系等其他进度和收集要素。</p>
-<p>支持 1.6 版的大部分新增和改动内容；只有检测到存档来自 1.6 版时，结果中才会出现 1.6 专属内容。<span class="strong note">载入 1.6 存档会看到剧透。可以用下面的“输出选项”隐藏部分版块的结果，但新版块的标题仍然可见，旧版块的详情中也会出现新物品。</span></p>
-<p>本页是 MouseyPounds 所作 Stardew Checkup 的简体中文版。原版使用 JavaScript 编写，基于 <a href="https://jquery.com/">jQuery</a>、<a href="https://github.com/substack/semver-compare">semver-compare</a>、<a href="https://github.com/js-cookie/js-cookie">Javascript Cookie</a> 和 <a href="https://github.com/nodeca/pako">pako</a>，托管于 <a href="https://mouseypounds.github.io/stardew-checkup/">GitHub Pages</a>，源代码见 <a href="https://github.com/MouseyPounds/stardew-checkup">GitHub 仓库</a>。原作者在<a href="https://forums.stardewvalley.net/threads/web-apps-stardew-checkup-predictor-and-fair-helper.28393/">星露谷官方论坛的帖子</a>中及 Discord（<span class="code">@mouseypounds</span>）收集错误报告和建议（英文）。</p>
+<p>查看<a href="https://stardewvalley.net/">《星露谷物语》</a>存档的进度：46 项成就、爷爷的评价、姜岛升级、完美度、村民好感等，并列出未完成的内容。</p>
+<p>支持 1.6 版。<span class="strong note">1.6 的新版块默认隐藏，但版块标题和其他版块的详情中仍有剧透。</span></p>
+<p>汉化自 MouseyPounds 的 <a href="https://mouseypounds.github.io/stardew-checkup/">Stardew Checkup</a>（<a href="https://github.com/MouseyPounds/stardew-checkup">源码</a>）。原版的问题与建议可发至<a href="https://forums.stardewvalley.net/threads/web-apps-stardew-checkup-predictor-and-fair-helper.28393/">官方论坛</a>，或在 Discord 联系 <span class="code">@mouseypounds</span>（英文）。</p>
 </div>
 
 <div id="input-container" class="panel">
 <h2 id="sec_save_file">选择存档</h2>
-<p>先设置输出选项，再选择存档。<span class="note">摘要</span>显示成就或目标是否已达成，<span class="note">详情</span>是 NPC 事件清单、仍需物品清单等内容。<span class="note">新版块</span>指 1.6 版新增的版块。</p>
 <div class="radio_sets">
 <fieldset id="output-prefs-old" class="radio_set">
-<legend>输出选项（旧版块）</legend>
-<label><input type="radio" name="opt-old" value="show_all"> 显示摘要和详情</label>
-<label><input type="radio" name="opt-old" value="hide_details" checked="checked"> 显示摘要，隐藏详情</label>
-<label><input type="radio" name="opt-old" value="hide_all"> 隐藏摘要和详情</label>
+<legend>原有版块</legend>
+<label><input type="radio" name="opt-old" value="show_all"> 全部显示</label>
+<label><input type="radio" name="opt-old" value="hide_details" checked="checked"> 只显示摘要</label>
+<label><input type="radio" name="opt-old" value="hide_all"> 全部隐藏</label>
 </fieldset>
 <fieldset id="output-prefs-new" class="radio_set">
-<legend>输出选项（新版块）</legend>
-<label><input type="radio" name="opt-new" value="show_all"> 显示摘要和详情</label>
-<label><input type="radio" name="opt-new" value="hide_details"> 显示摘要，隐藏详情</label>
-<label><input type="radio" name="opt-new" value="hide_all" checked="checked"> 隐藏摘要和详情</label>
+<legend>1.6 新增版块</legend>
+<label><input type="radio" name="opt-new" value="show_all"> 全部显示</label>
+<label><input type="radio" name="opt-new" value="hide_details"> 只显示摘要</label>
+<label><input type="radio" name="opt-new" value="hide_all" checked="checked"> 全部隐藏</label>
 </fieldset>
 </div>
 
 <p class="file_row"><label for="file_select">存档文件：</label><input type="file" id="file_select" /></p>
-<p>请选择以农场主名（或农场名）加 ID 数字命名的完整存档文件（如 <span class="path">Fred_148093307</span>），不要选 <span class="path">SaveGameInfo</span>，它缺少所需信息。</p>
-<p>默认存档位置：</p>
+<p>存档文件名类似 <span class="path">Fred_148093307</span>，不是 <span class="path">SaveGameInfo</span>。</p>
+<p>存档位置：</p>
 <ul class="save_paths"><li>Windows：<span class="path">%AppData%\StardewValley\Saves\</span></li>
-<li>Mac OSX 和 Linux：<span class="path">~/.config/StardewValley/Saves/</span></li>
+<li>macOS 和 Linux：<span class="path">~/.config/StardewValley/Saves/</span></li>
 <li>Proton Steam（Ubuntu）：<span class="path">~/.steam/debian-installation/steamapps/compatdata/413150/pfx/drive_c/users/steamuser/AppData/Roaming/StardewValley/Saves/</span></li>
 </ul>
 </div>
@@ -89,7 +88,7 @@
 </div>
 
 <div id="changelog" class="panel">
-<noscript><span class="error">浏览器不支持或禁用了 JavaScript，存档体检无法运行。</span></noscript>
+<noscript><span class="error">请先启用 JavaScript。</span></noscript>
 <h2 id="sec_changelog">更新日志</h2>
 <ul>
 <li>2026-12-21 - v5.0.5-zh2 - 列出已完成和未完成的剧情任务；金色核桃按区域给出具体找法</li>

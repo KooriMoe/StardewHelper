@@ -193,8 +193,8 @@ window.onload = function () {
 		return 0;
 	}
 
-	// Unmet goals read "✘ 名称（条件） —— 还差 N 个"; callers append the remainder after NEED.
-	var NEED = ' —— 还差 ';
+	// Unmet goals read "✘ 名称（条件），还差 N 个"; callers append the remainder after NEED.
+	var NEED = '，还差 ';
 
 	function getAchieveString(name, desc, yes) {
 		if (desc.length > 0) {
@@ -1649,7 +1649,7 @@ window.onload = function () {
 		table.push(output);
 
 		output = '<div class="' + meta.anchor + '_summary ' + meta.sum_class + '">';
-		output += '<span class="result">' + farmer + ' 与 ' + count_5h + ' 人的好感度达到 5 心或以上。</span><ul class="ach_list">\n';
+		output += '<span class="result">' + farmer + ' 与 ' + count_5h + ' 人的好感达到 5 心以上。</span><ul class="ach_list">\n';
 		output += '<li>';
 		output += (count_5h >= 1) ? getAchieveString('A New Friend', '与 1 人达到 5&#x2665;', 1) :
 				getAchieveString('A New Friend', '与 1 人达到 5&#x2665;', 0) + (1 - count_5h) + ' 人';
@@ -1666,7 +1666,7 @@ window.onload = function () {
 		table.push(output);
 
 		output = '<div class="' + meta.anchor + '_summary ' + meta.sum_class + '">';
-		output += '<span class="result">' + farmer + ' 与 ' + count_10h + ' 人的好感度达到 10 心或以上。</span><ul class="ach_list">\n';
+		output += '<span class="result">' + farmer + ' 与 ' + count_10h + ' 人的好感达到 10 心以上。</span><ul class="ach_list">\n';
 		output += '<li>';
 		output += (count_10h >= 1) ? getAchieveString('Best Friends', '与 1 人达到 10&#x2665;', 1) :
 				getAchieveString('Best Friends', '与 1 人达到 10&#x2665;', 0) + (1 - count_10h) + ' 人';
@@ -1682,11 +1682,11 @@ window.onload = function () {
 		}
 		output = '<div class="' + meta.anchor + '_summary ' + meta.sum_class + '">';
 		output += '<span class="result">' + farmer + ' 已与 ' + maxed_count + ' / ' + maxed_total +
-				' 位原版村民的好感度达到满值。' + pt_pct + '</span><br />';
-		output += '<span class="explain">此项中，可约会角色达到 8 心即算满值。</span><ul class="ach_list">\n';
+				' 位原版村民达到好感上限。' + pt_pct + '</span><br />';
+		output += '<span class="explain">可约会的村民达到 8 心即为满值。</span><ul class="ach_list">\n';
 		output += '<li>';
-		output += (maxed_count >= maxed_total) ? getMilestoneString('与所有原版村民的好感度达到满值', 1) :
-				getMilestoneString('与所有原版村民的好感度达到满值', 0) + (maxed_total - maxed_count) + ' 人';
+		output += (maxed_count >= maxed_total) ? getMilestoneString('与所有原版村民达到好感上限', 1) :
+				getMilestoneString('与所有原版村民达到好感上限', 0) + (maxed_total - maxed_count) + ' 人';
 		output += '</li></ul></div>';
 		table.push(output);
 
@@ -1763,7 +1763,7 @@ window.onload = function () {
 		}
 		output += '<div class="' + meta.anchor + '_summary ' + meta.sum_class + '">';
 		output += '<span class="result">' + farmer + " 的" + title + "：" + (saveInfo.partners.hasOwnProperty(umid) ? spouse : zh(spouse)) +
-			((meta.wedding) ? ' —— ' + meta.wedding + ' 天后举行婚礼' : '') + '</span><br />\n';
+			((meta.wedding) ? '，' + meta.wedding + ' 天后举行婚礼' : '') + '</span><br />\n';
 		if (saveInfo.children.hasOwnProperty(umid) && saveInfo.children[umid].length > 0) {
 			child_name = saveInfo.children[umid];
 			count += child_name.length;
@@ -1787,7 +1787,7 @@ window.onload = function () {
 		}
 		output += '<span class="result">' + farmer + " 的孩子：" + children + '</span><ul class="ach_list"><li>\n';
 		output += (count >= 3) ? getAchieveString('Full House', '结婚并养育 2 个孩子', 1) :
-				getAchieveString('Full House', '结婚并养育 2 个孩子', 0).replace(NEED, ' —— 还需：') + needs.join('、');
+				getAchieveString('Full House', '结婚并养育 2 个孩子', 0).replace(NEED, '，还需：') + needs.join('、');
 		output += '</li></ul></div>';
 		table.push(output);
 		output = '<div class="' + meta.anchor + '_summary ' + meta.sum_class + '">';
@@ -2818,11 +2818,11 @@ window.onload = function () {
 				if (meta.poly_crops.hasOwnProperty(id)) {
 					r = meta.poly_crops[id];
 					if (!crafted.hasOwnProperty(r)) {
-						need.push('<li>' + wikify(r) + ' —— 还差 15 个</li>');
+						need.push('<li>' + wikify(r) + '，还差 15 个</li>');
 					} else {
 						n = Number(crafted[r]);
 						if (n < 15) {
-							need.push('<li>' + wikify(r) + ' —— 还差 ' + (15 - n) + ' 个</li>');
+							need.push('<li>' + wikify(r) + '，还差 ' + (15 - n) + ' 个</li>');
 						}
 					}
 				}
@@ -3050,7 +3050,7 @@ window.onload = function () {
 		output += '<ul class="ach_list"><li>\n';
 		output += (perkCount >= 5) ? getMilestoneString('获得所有精通奖励', 1) :
 				getMilestoneString('获得所有精通奖励', 0) + (meta.skills.length - perkCount) + ' 项';
-		output += (perkCount < 5 && unchosen > 0) ? '（其中 ' + unchosen + ' 项已可领取但尚未选择）' : '';
+		output += (perkCount < 5 && unchosen > 0) ? '（其中 ' + unchosen + ' 项可以领取）' : '';
 		output += '</li></ul></div>';
 
 		if (needPerk.length > 0) {
@@ -3271,7 +3271,7 @@ window.onload = function () {
 						need.push('捐赠');
 					}
 					if (need.length > 0) {
-						need_art.push('<li>' + wikify(r) + ' —— 尚未' + need.join("或") + '</li>');
+						need_art.push('<li>' + wikify(r) + '，尚未' + need.join("或") + '</li>');
 					}
 				}
 			}
@@ -3286,7 +3286,7 @@ window.onload = function () {
 						need.push('捐赠');
 					}
 					if (need.length > 0) {
-						need_min.push('<li>' + wikify(r) + ' —— 尚未' + need.join("或") + '</li>');
+						need_min.push('<li>' + wikify(r) + '，尚未' + need.join("或") + '</li>');
 					}
 				}
 			}
@@ -3472,11 +3472,11 @@ window.onload = function () {
 					if (killed[id] >= meta.goals[id]) {
 						completed++;
 					} else {
-						need.push('<li>' + monsterGoalName(id) + ' —— 还需消灭 ' + (meta.goals[id] - killed[id]) + ' 只：' +
+						need.push('<li>' + monsterGoalName(id) + '，还需消灭 ' + (meta.goals[id] - killed[id]) + ' 只：' +
 							joinList(meta.monsters[id].map(wikimap)) + '</li>');
 					}
 				} else {
-					need.push('<li>' + monsterGoalName(id) + ' —— 还需消灭 ' + meta.goals[id] + ' 只：' +
+					need.push('<li>' + monsterGoalName(id) + '，还需消灭 ' + meta.goals[id] + ' 只：' +
 						joinList(meta.monsters[id].map(wikimap)) + '</li>');
 				}
 			}
@@ -3616,7 +3616,7 @@ window.onload = function () {
 				}
 			}
 			if (active) {
-				result.active.push(name + ' —— ' + quest.goal);
+				result.active.push(name + '：' + quest.goal);
 			}
 			if (!tracked) {
 				return;
@@ -3630,7 +3630,7 @@ window.onload = function () {
 				} else {
 					start = '获得方式：' + (quest.start || letterDate(quest.letter));
 				}
-				result.missing.push(name + ' —— ' + quest.goal + '<br /><span class="note">' + start + '</span>');
+				result.missing.push(name + '：' + quest.goal + '<br /><span class="note">' + start + '</span>');
 			}
 		});
 		return result;
@@ -3698,10 +3698,10 @@ window.onload = function () {
 		output += '<div class="' + meta.anchor + '_summary ' + meta.sum_class + '">';
 		output += '<span class="result">' + saveInfo.players[umid] + (staminaOverride ? ' 已' : ' 尚未') + '达到 508 点最大体力（当前 ' + saveInfo.data[umid].maxStamina + ' 点）。</span><br/>';
 		if (staminaOverride && count < stardrop_count) {
-			output += '<span class="result note">成就和完美度以体力为准，不看星之果实标记数。</span><br/>';
+			output += '<span class="result note">成就和完美度以体力上限为准，与星之果实的记录无关。</span><br/>';
 		}
-		output += '<span class="result">' + saveInfo.players[umid] + ' 已有 ' + count +
-				' / ' + stardrop_count + ' 个星之果实的获得标记。' + pt_pct + '</span><br/>';
+		output += '<span class="result">' + saveInfo.players[umid] + ' 已获得 ' + count +
+				' / ' + stardrop_count + ' 个星之果实。' + pt_pct + '</span><br/>';
 		output += '<ul class="ach_list"><li>';
 		output += (count >= stardrop_count) ? getAchieveString('Mystery Of The Stardrops', '找到所有星之果实', 1) :
 				getAchieveString('Mystery Of The Stardrops', '找到所有星之果实', 0) + (stardrop_count - count) + ' 个';
@@ -3979,7 +3979,7 @@ window.onload = function () {
 			} else {
 				output += '<span class="result">' + farmer + ' 还没有任何宠物获得过友谊点数。</span><br/>';
 			}
-			need = " —— 还需一只宠物，并让它的友谊点数达到 999";
+			need = "，还需一只宠物，并让它的友谊点数达到 999";
 		}
 		output += '<ul class="ach_list"><li>';
 		output += (petLove >= 999) ? getPointString(1, '宠物友谊点数达到 999', 0, 1) :
@@ -3997,7 +3997,7 @@ window.onload = function () {
 			need.push((2 - houseUpgrades) + ' 次房屋升级');
 		}
 		output += (need.length === 0) ? getPointString(1, '已婚且房屋至少升级 2 次', 0, 1) :
-				getPointString(1, '已婚且房屋至少升级 2 次', 0, 0) + ' —— 还需：' + need.join("、");
+				getPointString(1, '已婚且房屋至少升级 2 次', 0, 0) + '，还需：' + need.join("、");
 		output += '</li></ul>\n';
 
 		if (hasKeys.length > 0) {
@@ -4007,10 +4007,10 @@ window.onload = function () {
 		}
 		output += '<ul class="ach_list"><li>';
 		output += (hasRustyKey === 'true') ? getPointString(1, '拥有' + zh('Rusty Key'), 0, 1) :
-				getPointString(1, '获得' + zh('Rusty Key'), 0, 0) + ' —— 向博物馆捐赠 60 件物品后获得';
+				getPointString(1, '获得' + zh('Rusty Key'), 0, 0) + '，向博物馆捐赠 60 件物品后获得';
 		output += '</li>\n<li>';
 		output += (hasSkullKey === 'true') ? getPointString(1, '拥有' + zh('Skull Key'), 0, 1) :
-				getPointString(1, '获得' + zh('Skull Key'), 0, 0) + ' —— 在矿井第 120 层获得';
+				getPointString(1, '获得' + zh('Skull Key'), 0, 0) + '，在矿井第 120 层获得';
 		output += '</li></ul></div>';
 		output += getSectionFooter();
 
@@ -4243,7 +4243,7 @@ window.onload = function () {
 				need.push('<li>参加 Joja 仓库的竣工仪式</li>');
 			}
 			output += (hasSeenCeremony) ? getAchieveString('Joja Co. Member Of The Year', '', 1) :
-					getAchieveString('Joja Co. Member Of The Year', '', 0).replace(NEED, ' —— 还需') + temp;
+					getAchieveString('Joja Co. Member Of The Year', '', 0).replace(NEED, '，还需') + temp;
 			output += '</li></ul>\n';
 		} else {
 			output += '<span class="result">' + farmer + ' 不是 Joja 会员，已修复 ' + ccHave +
@@ -4251,9 +4251,9 @@ window.onload = function () {
 			output += '<span class="result">' + farmer + ((hasSeenCeremony) ? ' 已' : ' 还没有') +
 					'参加竣工仪式。</span><br />\n<ul class="ach_list"><li>';
 			if (ccHave === 0) {
-				output += getAchieveString('Joja Co. Member Of The Year', '', 0).replace(NEED, ' —— 需要') + '加入 Joja 会员并购买所有社区发展项目';
+				output += getAchieveString('Joja Co. Member Of The Year', '', 0).replace(NEED, '，需要') + '加入 Joja 会员并购买所有社区发展项目';
 			} else if (ccHave < ccCount) {
-				output += getAchieveString('Joja Co. Member Of The Year', '', 0).replace(NEED, ' —— 需要') + '加入 Joja 会员并购买剩余的社区发展项目（还剩 ' + hybridLeft + " 个）";
+				output += getAchieveString('Joja Co. Member Of The Year', '', 0).replace(NEED, '，需要') + '加入 Joja 会员并购买剩余的社区发展项目（还剩 ' + hybridLeft + " 个）";
 			} else {
 				output += getAchieveImpossibleString('Joja Co. Member Of The Year', '成为 Joja 会员并购买所有社区发展项目');
 			}
@@ -4276,7 +4276,7 @@ window.onload = function () {
 														possibles.push(bundleData[r].bundles[b].items[i]);
 													}
 												});
-												bundleNeed.push('<li>' + bundleName(bundleData[r].bundles[b].name) + ' —— 还需 ' +
+												bundleNeed.push('<li>' + bundleName(bundleData[r].bundles[b].name) + '，还需 ' +
 													(bundleData[r].bundles[b].qty - bundleHave[b]) + ' 项，可选：' + joinList(possibles) + '</li>');
 											}
 										}
@@ -4292,7 +4292,7 @@ window.onload = function () {
 				need.push('<li>参加社区中心的重新开放仪式</li>');
 			}
 			output += (ccHave >= ccCount && hasSeenCeremony) ? getAchieveString('Local Legend', '', 1) :
-					getAchieveString('Local Legend', '', 0).replace(NEED, ' —— 还需') + temp;
+					getAchieveString('Local Legend', '', 0).replace(NEED, '，还需') + temp;
 			output += '</li></ul></div>';
 		}
 		if (need.length > 0) {
@@ -4556,7 +4556,7 @@ window.onload = function () {
 		output += '<span class="result">' + farmer + (hasVisitedIsland ? ' 已' : ' 还没有') + '去过' + zh('Ginger Island') + '。</span><br />\n';
 		output += '<ul class="ach_list"><li>';
 		output += (hasVisitedIsland) ? getAchieveString('A Distant Shore', '到达' + zh('Ginger Island'), 1) :
-				getAchieveString('A Distant Shore', '到达' + zh('Ginger Island'), 0).replace(NEED, ' —— 还需') + '前往一次'
+				getAchieveString('A Distant Shore', '到达' + zh('Ginger Island'), 0).replace(NEED, '，还需') + '前往一次'
 		output += '</li></ul></div>';
 		$(player).find('secretNotesSeen > int').each(function () {
 			// Only count Journal Scraps but watch out for mods. Any additional base game scraps will need this to be adjusted.
@@ -4748,12 +4748,12 @@ window.onload = function () {
 		output += '<span class="result">' + farmIntro(saveInfo) + '已找到 ' + game_count + ' / ' +
 			count + ' 颗金色核桃。' + pt_pct + '</span>';
 		if (found_count !== game_count) {
-			output += '<br /><span class="result warn">注意：存档记录的数量是 ' + game_count + "，但找到的标记有 " + found_count + ' 个。</span>';
+			output += '<br /><span class="result warn">存档记录的核桃总数为 ' + game_count + "，但逐项统计为 " + found_count + ' 颗，两者不一致。</span>';
 		}
 		if (game_count < count) {
-			output += '<br/><span class="result">' + wikify("Golden Parrot", "Golden Walnut", true) + '可以收取 ' + addCommas(10000*(count - game_count)) + 'g 帮你收集剩余的核桃。</span>';
+			output += '<br/><span class="result">' + wikify("Golden Parrot", "Golden Walnut", true) + '可代为收集剩余的核桃，费用为 ' + addCommas(10000*(count - game_count)) + 'g。</span>';
 		} else {
-			output += '<br/><span class="result">' + (parrotUsed ? '收集过程中使用了' : '收集过程中没有使用') + wikify("Golden Parrot", "Golden Walnut", true) + '。</span>';
+			output += '<br/><span class="result">' + (parrotUsed ? '使用过' : '未使用过') + wikify("Golden Parrot", "Golden Walnut", true) + '。</span>';
 		}
 		output += '<ul class="ach_list"><li>';
 		output += (game_count >= 10) ? getMilestoneString('收集足够的核桃（10 颗）以获得' + zh('Leo') + '的信任', 1) :
@@ -4786,7 +4786,7 @@ window.onload = function () {
 				output += '<li>' + group.area + '（' + total + ' 颗）<ol>';
 				missing.forEach(function (item) {
 					var how = (typeof item.how === 'function') ? item.how(save) : item.how;
-					output += '<li>' + item.name + (need[item.id] > 1 ? '（' + need[item.id] + ' 颗）' : '') + ' —— ' + how[0] +
+					output += '<li>' + item.name + (need[item.id] > 1 ? '（' + need[item.id] + ' 颗）' : '') + '，' + how[0] +
 						how.slice(1).map(function (line) { return '<br /><span class="note">' + line + '</span>'; }).join('') + '</li>';
 				});
 				output += '</ol></li>';
@@ -4902,7 +4902,7 @@ window.onload = function () {
 				id = keys[i];
 				var extra = "";
 				if (need[id] > 1) {
-					extra = " —— " + need[id] + " 颗核桃";
+					extra = "，" + need[id] + " 颗核桃";
 				}
 				output += '<li>' + upgrades[id].name + extra + '</li>';
 			}
@@ -4993,8 +4993,8 @@ window.onload = function () {
 		left = left.toFixed( (left < 100) ? 1 : 0 );
 
 		output = '<div class="' + meta.anchor + '_summary ' + meta.sum_class + '">';
-		output += '<span class="result">' + saveInfo.farmName + ' 农场的总完美度为 ' + adj_pct + '%（明细见下）。</span>';
-		output += '<br/><span class="result">核桃房里的统计总是向下取整，会显示为 ' + Math.floor(pt_pct) +
+		output += '<span class="result">' + saveInfo.farmName + ' 农场的完美度为 ' + adj_pct + '%。</span>';
+		output += '<br/><span class="result">核桃房中向下取整，显示为 ' + Math.floor(pt_pct) +
 			'%' + extra + '。</span>';
 		output += '<ul class="ach_list"><li>';
 		output += (pt_pct >= 100) ? getMilestoneString('完成度 100%', 1) :
@@ -5005,34 +5005,34 @@ window.onload = function () {
 		output += '<span class="result">完成度明细</span>';
 		output += '<ul class="ach_list"><li>';
 		output += (pct["Shipping"] >= 1) ? getPerfectionPctString(pct["Shipping"], 15, '已售出的产品和采集品', 1, best["Shipping"]) :
-				getPerfectionPctString(pct["Shipping"], 15, '已售出的产品和采集品', 0, best["Shipping"]) + ' —— <a href="#sec_Basic_Shipping">见上文</a>';
+				getPerfectionPctString(pct["Shipping"], 15, '已售出的产品和采集品', 0, best["Shipping"]) + '，<a href="#sec_Basic_Shipping">见上文</a>';
 		output += '</li><li>';
 		output += (numObelisks == 4) ? getPerfectionNumString(numObelisks, 4, '农场上的图腾柱', 1) :
 				getPerfectionNumString(numObelisks, 4, '农场上的图腾柱', 0) + NEED + joinList(missingObelisks);
 		output += '</li><li>';
-		output += getPerfectionBoolString(10, '农场上有黄金时钟', saveInfo.perfectionTracker.global["Gold Clock"]) + (saveInfo.perfectionTracker.global["Gold Clock"] ? "" : ' —— 需要建造' + wikify("Gold Clock"));
+		output += getPerfectionBoolString(10, '农场上有黄金时钟', saveInfo.perfectionTracker.global["Gold Clock"]) + (saveInfo.perfectionTracker.global["Gold Clock"] ? "" : '，需要建造' + wikify("Gold Clock"));
 		output += '</li><li>';
-		output += getPerfectionBoolString(10, '杀怪英雄（完成所有消灭怪物目标）', pct["Monsters"], best["Monsters"]) + (pct["Monsters"] ? "" : ' —— <a href="#sec_Monster_Hunting">见上文</a>');
+		output += getPerfectionBoolString(10, '杀怪英雄（完成所有消灭怪物目标）', pct["Monsters"], best["Monsters"]) + (pct["Monsters"] ? "" : '，<a href="#sec_Monster_Hunting">见上文</a>');
 		output += '</li><li>';
 		output += (pct["Great Friends"] >= 1) ? getPerfectionPctString(pct["Great Friends"], 11, '好朋友（好感度全部满值）', 1, best["Great Friends"]) :
-				getPerfectionPctString(pct["Great Friends"], 11, '好朋友（好感度全部满值）', 0, best["Great Friends"]) + ' —— <a href="#sec_Social">见上文</a>';
+				getPerfectionPctString(pct["Great Friends"], 11, '好朋友（好感度全部满值）', 0, best["Great Friends"]) + '，<a href="#sec_Social">见上文</a>';
 		output += '</li><li>';
 		output += (pct["Skills"] >= 1) ? getPerfectionPctNumString(pct["Skills"], 5, 25, '农场主等级（所有技能满级）', 1, best["Skills"]) :
-				getPerfectionPctNumString(pct["Skills"], 5, 25, '农场主等级（所有技能满级）', 0, best["Skills"]) + ' —— <a href="#sec_Skills">见上文</a>';
+				getPerfectionPctNumString(pct["Skills"], 5, 25, '农场主等级（所有技能满级）', 0, best["Skills"]) + '，<a href="#sec_Skills">见上文</a>';
 		output += '</li><li>';
-		output += getPerfectionBoolString(10, '找到所有星之果实', pct["Stardrops"], best["Stardrops"]) + (pct["Stardrops"] ? "" : ' —— <a href="#sec_Stardrops">见上文</a>');
+		output += getPerfectionBoolString(10, '找到所有星之果实', pct["Stardrops"], best["Stardrops"]) + (pct["Stardrops"] ? "" : '，<a href="#sec_Stardrops">见上文</a>');
 		output += '</li><li>';
 		output += (pct["Cooking"] >= 1) ? getPerfectionPctString(pct["Cooking"], 10, '制作的烹饪食谱', 1, best["Cooking"]) :
-				getPerfectionPctString(pct["Cooking"], 10, '制作的烹饪食谱', 0, best["Cooking"]) + ' —— <a href="#sec_Cooking">见上文</a>';
+				getPerfectionPctString(pct["Cooking"], 10, '制作的烹饪食谱', 0, best["Cooking"]) + '，<a href="#sec_Cooking">见上文</a>';
 		output += '</li><li>';
 		output += (pct["Crafting"] >= 1) ? getPerfectionPctString(pct["Crafting"], 10, '制作的制造设计图', 1, best["Crafting"]) :
-				getPerfectionPctString(pct["Crafting"], 10, '制作的制造设计图', 0, best["Crafting"]) + ' —— <a href="#sec_Crafting">见上文</a>';
+				getPerfectionPctString(pct["Crafting"], 10, '制作的制造设计图', 0, best["Crafting"]) + '，<a href="#sec_Crafting">见上文</a>';
 		output += '</li><li>';
 		output += (pct["Fishing"] >= 1) ? getPerfectionPctString(pct["Fishing"], 10, '捕获的鱼', 1, best["Fishing"]) :
-				getPerfectionPctString(pct["Fishing"], 10, '捕获的鱼', 0, best["Fishing"]) + ' —— <a href="#sec_Fishing">见上文</a>';
+				getPerfectionPctString(pct["Fishing"], 10, '捕获的鱼', 0, best["Fishing"]) + '，<a href="#sec_Fishing">见上文</a>';
 		output += '</li><li>';
 		output += (pct["Walnuts"] >= 1) ? getPerfectionPctNumString(pct["Walnuts"], 5, 130, '找到的金色核桃数', 1) :
-				getPerfectionPctNumString(pct["Walnuts"], 5, 130, '找到的金色核桃数', 0) + ' —— <a href="#sec_Golden_Walnuts">见上文</a>';
+				getPerfectionPctNumString(pct["Walnuts"], 5, 130, '找到的金色核桃数', 0) + '，<a href="#sec_Golden_Walnuts">见上文</a>';
 		if (waivers > 0) {
 			output += '</li><li><span class="pt_yes"><span class="pts">' + waivers + '%</span> 来自购买的 ' + waivers +
 				' 张《完美豁免书》</span>';
@@ -5091,34 +5091,34 @@ window.onload = function () {
 		output += '<span class="result">完成度明细</span>';
 		output += '<ul class="ach_list"><li>';
 		output += (pct["Shipping"] >= 1) ? getPerfectionPctString(pct["Shipping"], 15, '已售出的产品和采集品', 1) :
-				getPerfectionPctString(pct["Shipping"], 15, '已售出的产品和采集品', 0) + ' —— <a href="#sec_Basic_Shipping">见上文</a>';
+				getPerfectionPctString(pct["Shipping"], 15, '已售出的产品和采集品', 0) + '，<a href="#sec_Basic_Shipping">见上文</a>';
 		output += '</li><li>';
 		output += (numObelisks == 4) ? getPerfectionNumString(numObelisks, 4, '农场上的图腾柱', 1) :
 				getPerfectionNumString(numObelisks, 4, '农场上的图腾柱', 0) + NEED + joinList(missingObelisks);
 		output += '</li><li>';
-		output += getPerfectionBoolString(10, '农场上有黄金时钟', saveInfo.perfectionTracker.global["Gold Clock"]) + (saveInfo.perfectionTracker.global["Gold Clock"] ? "" : ' —— 需要建造' + wikify("Gold Clock"));
+		output += getPerfectionBoolString(10, '农场上有黄金时钟', saveInfo.perfectionTracker.global["Gold Clock"]) + (saveInfo.perfectionTracker.global["Gold Clock"] ? "" : '，需要建造' + wikify("Gold Clock"));
 		output += '</li><li>';
-		output += getPerfectionBoolString(10, '杀怪英雄（完成所有消灭怪物目标）', saveInfo.perfectionTracker[umid]["Monsters"]) + (saveInfo.perfectionTracker[umid]["Monsters"] ? "" : ' —— <a href="#sec_Monster_Hunting">见上文</a>');
+		output += getPerfectionBoolString(10, '杀怪英雄（完成所有消灭怪物目标）', saveInfo.perfectionTracker[umid]["Monsters"]) + (saveInfo.perfectionTracker[umid]["Monsters"] ? "" : '，<a href="#sec_Monster_Hunting">见上文</a>');
 		output += '</li><li>';
 		output += (pct["Great Friends"] >= 1) ? getPerfectionPctString(pct["Great Friends"], 11, '好朋友（好感度全部满值）', 1) :
-				getPerfectionPctString(pct["Great Friends"], 11, '好朋友（好感度全部满值）', 0) + ' —— <a href="#sec_Social">见上文</a>';
+				getPerfectionPctString(pct["Great Friends"], 11, '好朋友（好感度全部满值）', 0) + '，<a href="#sec_Social">见上文</a>';
 		output += '</li><li>';
 		output += (pct["Skills"] >= 1) ? getPerfectionPctNumString(pct["Skills"], 5, 25, '农场主等级（所有技能满级）', 1) :
-				getPerfectionPctNumString(pct["Skills"], 5, 25, '农场主等级（所有技能满级）', 0) + ' —— <a href="#sec_Skills">见上文</a>';
+				getPerfectionPctNumString(pct["Skills"], 5, 25, '农场主等级（所有技能满级）', 0) + '，<a href="#sec_Skills">见上文</a>';
 		output += '</li><li>';
-		output += getPerfectionBoolString(10, '找到所有星之果实', saveInfo.perfectionTracker[umid]["Stardrops"]) + (saveInfo.perfectionTracker[umid]["Stardrops"] ? "" : ' —— <a href="#sec_Stardrops">见上文</a>');
+		output += getPerfectionBoolString(10, '找到所有星之果实', saveInfo.perfectionTracker[umid]["Stardrops"]) + (saveInfo.perfectionTracker[umid]["Stardrops"] ? "" : '，<a href="#sec_Stardrops">见上文</a>');
 		output += '</li><li>';
 		output += (pct["Cooking"] >= 1) ? getPerfectionPctString(pct["Cooking"], 10, '制作的烹饪食谱', 1) :
-				getPerfectionPctString(pct["Cooking"], 10, '制作的烹饪食谱', 0) + ' —— <a href="#sec_Cooking">见上文</a>';
+				getPerfectionPctString(pct["Cooking"], 10, '制作的烹饪食谱', 0) + '，<a href="#sec_Cooking">见上文</a>';
 		output += '</li><li>';
 		output += (pct["Crafting"] >= 1) ? getPerfectionPctString(pct["Crafting"], 10, '制作的制造设计图', 1) :
-				getPerfectionPctString(pct["Crafting"], 10, '制作的制造设计图', 0) + ' —— <a href="#sec_Crafting">见上文</a>';
+				getPerfectionPctString(pct["Crafting"], 10, '制作的制造设计图', 0) + '，<a href="#sec_Crafting">见上文</a>';
 		output += '</li><li>';
 		output += (pct["Fishing"] >= 1) ? getPerfectionPctString(pct["Fishing"], 10, '捕获的鱼', 1) :
-				getPerfectionPctString(pct["Fishing"], 10, '捕获的鱼', 0) + ' —— <a href="#sec_Fishing">见上文</a>';
+				getPerfectionPctString(pct["Fishing"], 10, '捕获的鱼', 0) + '，<a href="#sec_Fishing">见上文</a>';
 		output += '</li><li>';
 		output += (pct["Walnuts"] >= 1) ? getPerfectionPctNumString(pct["Walnuts"], 5, 130, '找到的金色核桃数', 1) :
-				getPerfectionPctNumString(pct["Walnuts"], 5, 130, '找到的金色核桃数', 0) + ' —— <a href="#sec_Golden_Walnuts">见上文</a>';
+				getPerfectionPctNumString(pct["Walnuts"], 5, 130, '找到的金色核桃数', 0) + '，<a href="#sec_Golden_Walnuts">见上文</a>';
 		output += '</li></ul></div>';
 		table.push(output);
 
@@ -5366,7 +5366,7 @@ window.onload = function () {
 		output += '<span class="result">' + saveInfo.players[umid] + (hasBeatenJK ? ' 已' : ' 还没有') + '通关“祝尼魔赛车”（关卡模式）。</span><br/>';
 		output += '<ul class="ach_list"><li>';
 		output += (hasBeatenJK) ? getMilestoneString("通关“祝尼魔赛车”", 1) :
-				getMilestoneString("通关“祝尼魔赛车”", 0).replace(NEED, ' —— 还需') + '完成关卡模式';
+				getMilestoneString("通关“祝尼魔赛车”", 0).replace(NEED, '，还需') + '完成关卡模式';
 		output += '</li></ul>';
 
 		output += '</div>';
@@ -5476,7 +5476,7 @@ window.onload = function () {
 		if (timesFed > 9 || (timesFed == 9 && daysSinceFed > 7)) {
 			output += getAchieveString("Good Neighbors", "帮助森林邻居壮大家庭", 1);
 		} else if (timesFed == 9 && daysSinceFed <= 7) {
-			output += getAchieveString("Good Neighbors", "帮助森林邻居壮大家庭", 0).replace(NEED, ' —— 还需') + '再等几天';
+			output += getAchieveString("Good Neighbors", "帮助森林邻居壮大家庭", 0).replace(NEED, '，还需') + '再等几天';
 		} else {
 			output += getAchieveString("Good Neighbors", "帮助森林邻居壮大家庭", 0) + (9 - timesFed) + ' 次';
 		}
@@ -5569,14 +5569,14 @@ window.onload = function () {
 				try {
 					xmlDoc = $.parseXML(pako.inflate(e.target.result, { to: 'string' }));
 				} catch(error) {
-					var message = "<h3>存档解析失败</h3><p>无法处理这个存档文件，可能是本工具的问题。错误详情：</p>";
+					var message = "<h3>存档读取失败</h3><p>请确认选的是完整的存档文件。错误信息：</p>";
 					$('#parse-error').html(message + '<p class="code">' + error + '<br/>' + error.stack + '</p>');
 				}
 			} else {
 				try {
 					xmlDoc = $.parseXML(e.target.result);
 				} catch(error) {
-					var message = "<h3>存档解析失败</h3><p>无法处理这个存档文件，可能是本工具的问题。错误详情：</p>";
+					var message = "<h3>存档读取失败</h3><p>请确认选的是完整的存档文件。错误信息：</p>";
 					$('#parse-error').html(message + '<p class="code">' + error + '<br/>' + error.stack + '</p>');
 				}
 			}
@@ -5650,7 +5650,7 @@ window.onload = function () {
 				createTOC();
 				$('#TOC').show();
 			} catch(error) {
-				var message = "<h3>存档解析失败</h3><p>无法处理这个存档文件，可能是本工具的问题。错误详情：</p>";
+				var message = "<h3>存档读取失败</h3><p>请确认选的是完整的存档文件。错误信息：</p>";
 				$('#parse-error').html(message + '<p class="code">' + error + '<br/>' + error.stack + '</p>');
 			}
 		};

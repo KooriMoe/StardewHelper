@@ -639,13 +639,13 @@ window.onload = function () {
 			p++;
 		}
 		for (var k = p - 1; k >= 0; k--) {
-			next.push((places[k][0] - score) + ' 分可获得' + places[k][1]);
+			next.push('距' + places[k][1] + '还差 ' + (places[k][0] - score) + ' 分');
 		}
 		summary = '<div class="score-card place-' + (p + 1) + '">' +
 			'<div class="score-big"><span class="score-num">' + score + '</span>分</div>' +
-			'<div class="score-text"><p>这个农庄展览可得 <span class="pts">' + score + ' 分</span>，足以获得<span class="pts">' +
-			places[p][1] + '</span>和 <span class="pts">' + places[p][2] + ' 星星币</span>' + (p === 0 ? '！' : '。') + '</p>' +
-			(next.length ? '<p class="score-next">再得 ' + next.join('，') + '。</p>' : '') +
+			'<div class="score-text"><p><span class="pts">' +
+			places[p][1] + '</span>，奖励 <span class="pts">' + places[p][2] + ' 星星币</span>' + (p === 0 ? '！' : '。') + '</p>' +
+			(next.length ? '<p class="score-next">' + next.join('，') + '。</p>' : '') +
 			'</div></div>';
 
 		$("#score_summary").html(summary);

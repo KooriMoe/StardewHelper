@@ -5,15 +5,15 @@
 
 <meta charset="UTF-8" />
 <meta property="og:title" content="星露谷预测器" />
-<meta property="og:description" content="模拟《星露谷物语》的随机数生成器，读取存档并预测未来的一些事件。" />
-<meta name="description" content="模拟《星露谷物语》的随机数生成器，读取存档并预测矿井特殊层、旅行货车商品、开晶球结果、火车时刻等。" />
+<meta property="og:description" content="根据星露谷物语存档预测矿井特殊层、旅行货车商品、晶球、火车时刻等。" />
+<meta name="description" content="根据星露谷物语存档预测矿井特殊层、旅行货车商品、晶球、火车时刻等。" />
 <meta property="og:image" content="https://mouseypounds.github.io/stardew-predictor/og-embed-image.png" />
 <meta property="twitter:image" content="https://mouseypounds.github.io/stardew-predictor/og-embed-image.png" />
 <meta name="theme-color" content="#ffe0b0">
 <meta name="author" content="MouseyPounds" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-<link rel="stylesheet" type="text/css" href="./stardew-predictor.css?v=5.0.8-zh1" />
+<link rel="stylesheet" type="text/css" href="./stardew-predictor.css?v=5.0.8-zh2" />
 <link rel="stylesheet" type="text/css" href="./wallpaper.css" />
 <link rel="stylesheet" type="text/css" href="./shirt.css" />
 <link rel="stylesheet" type="text/css" href="./cactis.css" />
@@ -24,7 +24,7 @@
 <script>window.jQuery || document.write('<script src="./jquery-3.2.1.min.js"><\/script>')</script>
 <script src="./cs-random.js"></script>
 <script src="../shared/sdv-zh.js"></script>
-<script src="./stardew-predictor.js?v=5.0.8-zh1"></script>
+<script src="./stardew-predictor.js?v=5.0.8-zh2"></script>
 <script src="./BigInteger.min.js"></script>
 <script src="./xxhash.min.js"></script>
 <script src="./pako.min.js"></script>
@@ -46,30 +46,28 @@
 <div id="header" class="panel">
 <h1>星露谷预测器</h1>
 <h2 id="sec_about">简介</h2>
-<p>本工具模拟<a href="https://stardewvalley.net/">《星露谷物语》</a>使用的随机数生成器，读取存档后对游戏做出“预测”，包括矿井特殊层（如蘑菇层、怪物出没层）、部分商人随机出售的商品、开晶球的结果、火车时刻等。
-<a href="https://www.nexusmods.com/stardewvalley/mods/6614">BlaDe 的地图预测器</a>可以与本工具搭配使用，它能预测挖掘古物、巨型作物和矿井梯子等内容。</p>
-<p>支持 1.6 版本绝大多数改动和新增内容。<span class="strong note">本工具会尽量识别存档版本并使用对应的预测逻辑，但无论如何都会剧透一些新内容，请做好心理准备。</span></p>
-<p>原作者为 MouseyPounds，本页面是其 Stardew Predictor 的简体中文版。程序使用 JavaScript 编写，用到了 <a href="https://jquery.com/">jQuery</a>、<a href="https://github.com/peterolson/BigInteger.js">BigInteger.js</a>、<a href="https://github.com/pierrec/js-xxhash">JS xxHash</a>、<a href="https://github.com/substack/semver-compare">semver-compare</a> 和 <a href="https://github.com/nodeca/pako">pako</a>。原版托管于 <a href="https://mouseypounds.github.io/stardew-predictor/">GitHub Pages</a>，源代码仓库见 <a href="https://github.com/MouseyPounds/stardew-predictor">MouseyPounds/stardew-predictor</a>。
-原版问题与建议可发到<a href="https://forums.stardewvalley.net/threads/web-apps-stardew-checkup-predictor-and-fair-helper.28393/">星露谷官方论坛的讨论帖</a>，或在 Discord 上联系 <span class="code">@mouseypounds</span>。</p>
+<p>根据<a href="https://stardewvalley.net/">《星露谷物语》</a>存档的随机种子，预测矿井特殊层、商店的随机商品、晶球、火车时刻等。古物点、巨型作物和矿井梯子可使用 <a href="https://www.nexusmods.com/stardewvalley/mods/6614">BlaDe 的地图预测器</a>查询。</p>
+<p>支持 1.6 版。<span class="strong note">含新版本剧透。</span></p>
+<p>汉化自 MouseyPounds 的 <a href="https://mouseypounds.github.io/stardew-predictor/">Stardew Predictor</a>（<a href="https://github.com/MouseyPounds/stardew-predictor">源码</a>）。原版的问题与建议可发至<a href="https://forums.stardewvalley.net/threads/web-apps-stardew-checkup-predictor-and-fair-helper.28393/">官方论坛</a>，或在 Discord 联系 <span class="code">@mouseypounds</span>（英文）。</p>
 </div>
 
 <div id="input-container" class="panel">
 <h2 id="sec_save_file">存档文件</h2>
-<p class="file-picker">选择要读取的存档：<input type="file" id="file_select" /><label class="file-button" for="file_select">选择存档文件</label><span id="file_name">未选择文件</span></p>
-<p>请使用以农夫名字（或农场名）加数字 ID 命名的完整存档文件（例如 <span class="path">Fred_148093307</span>），不要使用 <span class="path">SaveGameInfo</span> 文件，它缺少必要的信息。</p>
-<p>默认存档位置：</p>
+<p class="file-picker"><input type="file" id="file_select" /><label class="file-button" for="file_select">选择存档文件</label><span id="file_name">未选择文件</span></p>
+<p>存档文件名类似 <span class="path">Fred_148093307</span>，不是 <span class="path">SaveGameInfo</span>。</p>
+<p>存档位置：</p>
 <ul><li>Windows：<span class="path">%AppData%\StardewValley\Saves\</span></li>
-<li>Mac OSX 和 Linux：<span class="path">~/.config/StardewValley/Saves/</span></li>
+<li>macOS 和 Linux：<span class="path">~/.config/StardewValley/Saves/</span></li>
 <li>Proton Steam（Ubuntu）：<span class="path">~/.steam/debian-installation/steamapps/compatdata/413150/pfx/drive_c/users/steamuser/AppData/Roaming/StardewValley/Saves/</span></li>
 </ul>
 
 <h3 id="advanced_usage">高级用法</h3>
 <div id="advanced_param" class="collapsible">
-<p>如果想查看特定的游戏种子，或覆盖存档中的某些数值，可以在网址后添加参数。</p>
+<p>在网址后添加参数，可直接查看指定种子，或覆盖存档中的数值。</p>
 <button id="advanced_toggle" type="button">展开</button>
 <div class="initial_hide">
-<p>可用的网址参数如下，每个参数都可以用完整名称或缩写（均不区分大小写）。例如，游戏种子设为 <span class="code">42069</span>、已玩天数设为 <span class="code">250</span>、沙漠标记为已解锁：<br/><span class="code" id="advanced_example">?id=42069&amp;dp=250&amp;desertunlocked=1</span></p>
-<p>当前预测的网址（包含所有非默认参数，可用于分享）：<br/><span class="code" id="share_URL">（暂无）</span></p>
+<p>参数名可用缩写，不区分大小写。例如种子 <span class="code">42069</span>、已玩 <span class="code">250</span> 天、沙漠已解锁：<br/><span class="code" id="advanced_example">?id=42069&amp;dp=250&amp;desertunlocked=1</span></p>
+<p>当前预测的链接：<br/><span class="code" id="share_URL">（暂无）</span></p>
 <div class="table-scroll">
 <table class="output params"><tr><th>完整名称</th><th>缩写</th><th>类型</th><th>说明</th></tr>
 <tr><td class="code">version</td><td class="code">v</td><td>版本号<br/>如 <span class="code">1.6.0</span></td><td class="long_list">预测使用的星露谷版本</td></tr>
@@ -168,10 +166,10 @@
 <div class="tab-panels">
 <section id="sec-book" class="tab-panel">
 <h3>书摊老板</h3>
-<p class="intro" id="book-intro">预测<a href="https://zh.stardewvalleywiki.com/%E4%B9%A6%E6%91%8A%E8%80%81%E6%9D%BF">书摊老板</a>每月出现的两天，以及当天随机出售的部分书籍。只列出随机挑选的书；店里其他商品要么固定出售（如<span class="book">《价格目录》</span>），要么由非随机条件触发（如找到 100 个金色核桃后出现的<span class="book">《酱料女皇烹饪秘籍》</span>），不在此列出。</p>
+<p class="intro" id="book-intro"><a href="https://zh.stardewvalleywiki.com/%E4%B9%A6%E6%91%8A%E8%80%81%E6%9D%BF">书摊老板</a>每月到访的日期，以及当天随机上架的书籍。固定出售或满足条件后才上架的书籍不会列出。</p>
 <p class="note" id="book-note"></p>
 <fieldset id="book-search">
-<input type="text" id="book-search-text" class="search" aria-label="搜索书名">
+<input type="text" id="book-search-text" class="search" aria-label="搜索书名" placeholder="书名，支持正则">
 <button id="book-search-button" type="button" class="search">搜索</button><br />
 搜索范围：<select id="book-search-range">
 <option value="1">1 年</option>
@@ -180,7 +178,7 @@
 <option value="5">5 年</option>
 <option value="10">10 年</option>
 </select><br />
-<label><input type="checkbox" id="book-search-all"> 从第 1 年春季 1 日开始搜索，而不是从今天</label>
+<label><input type="checkbox" id="book-search-all"> 从第 1 年春季 1 日开始搜索</label>
 </fieldset>
 <fieldset id="book-buttons"><div class="buttons">
 <button id="book-prev-year" type="button" class="browse">&lt;&lt; 上一年</button>
@@ -193,9 +191,9 @@
 </section>
 <section id="sec-cj" class="tab-panel">
 <h3>21 点</h3>
-<p class="intro" id="cj-intro">预测在<a href="https://zh.stardewvalleywiki.com/%E8%B5%8C%E5%9C%BA">赌场</a>玩<a href="https://zh.stardewvalleywiki.com/21%E7%82%B9">21 点</a>的结果，并给出能赢时的操作方法。游戏不会在存档中累计对局数，每次进入赌场都会重新计数，所以本页有两组按钮：上面一组切换日期，下面一组切换本次已玩的局数。</p>
-<p>赢了之后可以选择“加倍赌注来一次”，连胜时硬币会迅速累积，但要小心硬币数溢出变成负数。从零开始的话，第 22 连胜时就会溢出。</p>
-<p>1.6 版本新增了一个极小的概率：庄家抽到一张 999 点的牌，玩家赢得 3 倍赌注。本工具会标出可能发生这种情况的对局（概率受每日运气和运气增益影响），但不会专门搜索它。</p>
+<p class="intro" id="cj-intro"><a href="https://zh.stardewvalleywiki.com/%E8%B5%8C%E5%9C%BA">赌场</a>里每局 <a href="https://zh.stardewvalleywiki.com/21%E7%82%B9">21 点</a>的结果和获胜方法。每次进入赌场，局数都会重新计算。</p>
+<p>获胜后可选择“加倍赌注来一次”，但从零开始连胜至第 22 局时，硬币数会溢出为负数。</p>
+<p>从 1.6 开始，庄家有极小概率抽到 999 点，玩家赢得 3 倍赌注。可能发生的对局会有标记，概率受每日运气和运气增益影响。</p>
 <p class="note" id="cj-note"></p>
 <fieldset id="cj-d-buttons"><div class="buttons">
 <button id="cj-d-prev-week" type="button" class="browse">&lt;&lt; 上一周</button>
@@ -215,7 +213,7 @@
 </section>
 <section id="sec-crane" class="tab-panel">
 <h3>抓娃娃机</h3>
-<p class="intro" id="crane-intro">这份日历显示星露谷头号反派——在<a href="https://zh.stardewvalleywiki.com/%E7%94%B5%E5%BD%B1%E9%99%A2">电影院</a>霸占抓娃娃机的绿衣男——会不会出现。第一次去电影院以及每次看完电影后，他一定在；之后每次看电影前他是否在场可以预测，见下表。</p>
+<p class="intro" id="crane-intro">预测看电影前，<a href="https://zh.stardewvalleywiki.com/%E7%94%B5%E5%BD%B1%E9%99%A2">电影院</a>的抓娃娃机是否被绿衣男占用。第一次去电影院和每次看完电影后，抓娃娃机必定被占用。</p>
 <fieldset id="crane-buttons"><div class="buttons">
 <button id="crane-prev-year" type="button" class="browse">&lt;&lt; 上一年</button>
 <button id="crane-prev-month" type="button" class="browse">&lt; 上个月</button>
@@ -227,11 +225,11 @@
 </section>
 <section id="sec-makeover" class="tab-panel">
 <h3>沙漠节</h3>
-<p class="intro" id="makeover-intro"><a href="https://zh.stardewvalleywiki.com/%E6%B2%99%E6%BC%A0%E8%8A%82">沙漠节</a>中可以预测的一些内容。</p>
+<p class="intro" id="makeover-intro"><a href="https://zh.stardewvalleywiki.com/%E6%B2%99%E6%BC%A0%E8%8A%82">沙漠节</a>的摊主、免费仙人掌和改造造型。</p>
 <ul>
-<li>摊主：假定肯特从第 2 年起才会出现，雷欧是否出现取决于存档时的状态。候选角色的顺序很不稳定，结婚状态变化（有 NPC 搬进或搬出农场）几乎总会改变它，因此这一项有时会预测错误。</li>
-<li>免费仙人掌的图片使用了正确的随机部件组合，但与游戏内的样子并不完全相同。</li>
-<li>艾米丽和桑迪的改造造型有 75% 的概率因玩家而异，25% 的概率是男/女通用造型。条件允许时会为每位玩家列出具体结果。游戏不会给你和当前所穿上衣或帽子相同的造型，本工具没有考虑这一点，所以如果你已经穿着改造造型里的衣物，结果可能不准。</li>
+<li>摊主：肯特按第 2 年起出现计算，雷欧按存档当前状态计算。有 NPC 搬进或搬出农场后，结果很可能改变。</li>
+<li>仙人掌：部件组合准确，但图片与游戏内略有出入。</li>
+<li>造型：艾米丽和桑迪提供的造型有 75% 因玩家而异，25% 为男/女通用款。如果已穿戴其中的上衣或帽子，结果可能不准确。</li>
 </ul>
 <p class="note" id="makeover-note"></p>
 <fieldset id="makeover-buttons"><div class="buttons">
@@ -243,10 +241,10 @@
 </section>
 <section id="sec-enchant" class="tab-panel">
 <h3>附魔</h3>
-<p class="intro" id="enchant-intro">预测在火山<a href="https://zh.stardewvalleywiki.com/%E9%94%BB%E9%80%A0">锻造台</a>给工具和武器附魔的结果。附魔次数是所有物品共用的累计计数，用银河之魂锻造武器也会增加这个计数。
-多人游戏中每位玩家的附魔次数分开记录，多人存档可以用下拉菜单选择玩家。对于 1.6 之前的存档，选择玩家只影响高亮；1.6 及以后则会影响预测本身。暂不支持搜索。</p>
-<p>从 1.5.2 版本开始，物品上一次和上上次的附魔会被排除在结果之外，因此每格最多会列出 3 种可能的结果。第一个结果适用于从未附魔过的物品，鼠标悬停在“(...)”上可以查看详细情况。另外，锄头和喷壶按铱制计算，以便“范围”附魔可用。</p>
-<p>淘盘附魔是 1.6 才加入的，但所有版本都会显示。</p>
+<p class="intro" id="enchant-intro">在火山<a href="https://zh.stardewvalleywiki.com/%E9%94%BB%E9%80%A0">锻造台</a>给工具和武器附魔的结果。所有物品共用一个附魔次数，用银河之魂锻造武器也会计入。</p>
+<p>多人存档中每位玩家的次数分开计算。1.6 之前所有玩家的结果相同，1.6 起各不相同。</p>
+<p>从 1.5.2 开始，物品最近两次的附魔不会再次出现，因此每格最多有 3 种结果。第一个适用于从未附魔的物品，其余见“(...)”的悬停提示。锄头和喷壶按铱制计算。</p>
+<p>淘盘附魔是 1.6 新增的，但所有版本都会列出。</p>
 <p class="note" id="enchant-note"></p>
 <fieldset id="enchant-player">
 选择玩家：<select id="enchant-player-select" class="player">
@@ -263,13 +261,11 @@
 </section>
 <section id="sec-trash" class="tab-panel">
 <h3>垃圾桶</h3>
-<p class="intro" id="trash-intro">这份日历预测部分<a href="https://zh.stardewvalleywiki.com/%E5%9E%83%E5%9C%BE%E6%A1%B6">垃圾桶</a>的战利品。
-虽然运气对翻垃圾桶影响很大，但仍有不少结果可以预测。尤其是<a href="https://zh.stardewvalleywiki.com/%E5%9E%83%E5%9C%BE%E5%B8%BD">垃圾帽</a>和<a href="https://zh.stardewvalleywiki.com/%E5%9E%83%E5%9C%BE%E7%9B%AE%E5%BD%95">垃圾目录</a>几乎是必出的：只要出现在表中，游戏里就会出现。
-另外，有些结果即使运气最差也能通过判定，因此非常可靠。注意事项：</p>
+<p class="intro" id="trash-intro">部分<a href="https://zh.stardewvalleywiki.com/%E5%9E%83%E5%9C%BE%E6%A1%B6">垃圾桶</a>的战利品。默认按最低运气计算，因此大多较为可靠，其中<a href="https://zh.stardewvalleywiki.com/%E5%9E%83%E5%9C%BE%E5%B8%BD">垃圾帽</a>和<a href="https://zh.stardewvalleywiki.com/%E5%9E%83%E5%9C%BE%E7%9B%AE%E5%BD%95">垃圾目录</a>几乎必出。</p>
 <ul>
-<li>有些物品（如垃圾帽和垃圾目录）要求翻过一定次数的垃圾桶才会出现；本工具使用房主的翻垃圾桶次数，也可以用网址参数覆盖。其他物品取决于游戏进度，比如是否解锁沙漠、矿井最深层数，这些同样读取房主的存档数据（也可覆盖）。</li>
-<li>每日运气既影响是否掉落物品，也影响掉落什么。默认假定运气最差，也可以用网址参数指定运气值。</li>
-<li>特别任务“齐先生的作物”会在早期多进行一次随机判定。本工具会尝试检测这个任务并相应调整，也可以用网址参数强制开启或关闭。任务进行中时，所有月份（包括过去和未来）的预测都会计入它。</li>
+<li>翻垃圾桶次数、沙漠是否解锁、矿井最深层数等，都以房主的存档为准。</li>
+<li>每日运气会影响是否掉落及掉落的物品，可通过<a href="#advanced_usage">网址参数</a>修改。</li>
+<li>特别任务“齐先生的作物”会改变结果。如果任务正在进行，所有月份都会按进行中计算。</li>
 </ul>
 <fieldset id="trash-buttons"><div class="buttons">
 <button id="trash-prev-year" type="button" class="browse">&lt;&lt; 上一年</button>
@@ -282,24 +278,23 @@
 </section>
 <section id="sec-gembirds" class="tab-panel">
 <h3>宝石鸟种类</h3>
-<p class="intro" id="gembirds-intro">显示<a href="https://zh.stardewvalleywiki.com/%E5%A7%9C%E5%B2%9B">姜岛</a>各处会出现哪种宝石鸟，可以在遇到所有宝石鸟之前就完成丛林里的宝石神龛谜题。</p>
+<p class="intro" id="gembirds-intro"><a href="https://zh.stardewvalleywiki.com/%E5%A7%9C%E5%B2%9B">姜岛</a>各处会出现哪种宝石鸟。无需等待宝石鸟出现，即可解开丛林中的宝石神龛谜题。</p>
 <p class="note" id="gembirds-note"></p>
 <output id="out-gembirds"> </output>
 </section>
 <section id="sec-geode" class="tab-panel">
 <h3>开晶球</h3>
-<p class="intro" id="geode-intro">预测在克林特的<a href="https://zh.stardewvalleywiki.com/%E9%93%81%E5%8C%A0%E9%93%BA">铁匠铺</a>打开各类<a href="https://zh.stardewvalleywiki.com/%E7%9F%BF%E7%89%A9#.E6.99.B6.E7.90.83">晶球</a>的结果。已开晶球数是所有种类共用的累计计数。可以每次浏览 20 个，也可以搜索（不区分大小写，可匹配中文或英文名，支持正则表达式）。
-多人游戏中每位玩家的计数分开记录，浏览结果默认按房主的计数定位和高亮。谜之盒虽然有自己的计数和物品池（在另一个标签页预测），但让克林特打开任何谜之盒也会增加晶球计数。</p>
-<p>古物宝藏和金色椰子在技术上也算晶球，但有各自的物品池。打开金色椰子时有小概率把结果换成金色头盔；浏览结果会标出这种可能，但只有之前没拿到过头盔时才会真的获得。同样，在“齐先生的作物”挑战期间，所有晶球都有概率掉落 1 或 5 颗齐豆，代替原本的物品，浏览结果中也会标出。</p>
-<p>需要捐赠给博物馆的古物和矿物会被标出，但颅骨化石（可从金色椰子获得，可捐赠给姜岛办事处）不检查捐赠状态。</p>
-<p>1.5 版本加入的晶球破开器可以打开 4 种基础晶球。它和克林特使用同一个随机数，但在 1.5 中计数会差 1。例如已经开了 12 个晶球，克林特下一个会使用第 13 行的结果，而晶球破开器会使用第 12 行。1.6 已修复这个差异。</p>
+<p class="intro" id="geode-intro">在克林特的<a href="https://zh.stardewvalleywiki.com/%E9%93%81%E5%8C%A0%E9%93%BA">铁匠铺</a>开<a href="https://zh.stardewvalleywiki.com/%E7%9F%BF%E7%89%A9#.E6.99.B6.E7.90.83">晶球</a>的结果。所有晶球共用一个计数，让克林特打开谜之盒也会计入。多人存档中每位玩家分开计数，默认显示房主的进度。</p>
+<p>古物宝藏和金色椰子有各自的物品池。金色椰子有小概率开出金色头盔，已获得过则不会再次出现。“齐先生的作物”期间，任何晶球都可能开出 1 或 5 颗齐豆。以上情况均有标记。</p>
+<p>博物馆尚缺的古物和矿物会有标记。颅骨化石捐赠给姜岛办事处，不作标记。</p>
+<p>1.5 的晶球破开器与克林特的计数相差 1：已打开 12 个晶球时，克林特对应第 13 行，破开器对应第 12 行。1.6 已修复。</p>
 <p class="note" id="geode-note"></p>
 <fieldset id="geode-player">
 选择玩家：<select id="geode-player-select" class="player">
 </select><br />
 </fieldset>
 <fieldset id="geode-search">
-<input type="text" id="geode-search-text" class="search" aria-label="搜索物品">
+<input type="text" id="geode-search-text" class="search" aria-label="搜索物品" placeholder="物品，支持正则">
 <button id="geode-search-button" type="button" class="search">搜索</button><br />
 搜索范围：<select id="geode-search-range">
 <option value="100">100 个晶球</option>
@@ -307,7 +302,7 @@
 <option value="500">500 个晶球</option>
 <option value="1000">1000 个晶球</option>
 </select><br />
-<label><input type="checkbox" id="geode-search-all"> 从第一个晶球开始搜索，而不是从当前计数</label>
+<label><input type="checkbox" id="geode-search-all"> 从第一个晶球开始搜索</label>
 </fieldset>
 <fieldset id="geode-buttons"><div class="buttons">
 <button id="geode-prev-100" type="button" class="browse">&lt;&lt; 前 100 个</button>
@@ -320,10 +315,9 @@
 </section>
 <section id="sec-krobus" class="tab-panel">
 <h3>科罗布斯的下水道商店</h3>
-<p class="intro" id="Krobus-intro"><a href="https://zh.stardewvalleywiki.com/%E7%A7%91%E7%BD%97%E5%B8%83%E6%96%AF">科罗布斯</a>在<a href="https://zh.stardewvalleywiki.com/%E4%B8%8B%E6%B0%B4%E9%81%93">下水道</a>出售的部分商品。他的库存大多固定，但每周三会随机卖一种鱼，每周六随机卖一道料理，这两样可以预测，见下表。
-可以按周浏览，也可以搜索（不区分大小写，可匹配中文或英文名，支持正则表达式）。</p>
+<p class="intro" id="Krobus-intro"><a href="https://zh.stardewvalleywiki.com/%E7%A7%91%E7%BD%97%E5%B8%83%E6%96%AF">科罗布斯</a>每周三随机出售一种鱼，每周六随机出售一道料理。<a href="https://zh.stardewvalleywiki.com/%E4%B8%8B%E6%B0%B4%E9%81%93">下水道</a>商店的其他商品大多是固定的。</p>
 <fieldset id="krobus-search">
-<input type="text" id="krobus-search-text" class="search" aria-label="搜索物品">
+<input type="text" id="krobus-search-text" class="search" aria-label="搜索物品" placeholder="物品，支持正则">
 <button id="krobus-search-button" type="button" class="search">搜索</button><br />
 搜索范围：<select id="krobus-search-range">
 <option value="1">1 年</option>
@@ -332,7 +326,7 @@
 <option value="5">5 年</option>
 <option value="10">10 年</option>
 </select><br />
-<label><input type="checkbox" id="krobus-search-all"> 从第 1 年春季 1 日开始搜索，而不是从今天</label>
+<label><input type="checkbox" id="krobus-search-all"> 从第 1 年春季 1 日开始搜索</label>
 </fieldset>
 <fieldset id="krobus-buttons"><div class="buttons">
 <button id="krobus-prev-year" type="button" class="browse">&lt;&lt; 上一年</button>
@@ -345,13 +339,7 @@
 </section>
 <section id="sec-mines" class="tab-panel">
 <h3>矿井特殊层</h3>
-<p class="intro" id="mines-intro">这份日历预测<a href="https://zh.stardewvalleywiki.com/%E7%9F%BF%E4%BA%95">矿井</a>和<a href="https://zh.stardewvalleywiki.com/%E9%AA%B7%E9%AB%85%E6%B4%9E%E7%A9%B4">骷髅洞穴</a>中的各种特殊层。</p>
-<ul><li>1.3 及更早版本中蘑菇层会重复刷新；从 1.4 开始，蘑菇只会在第一次进入时出现。困难模式矿井的蘑菇概率不同，本工具会按矿井当前的状态进行所有预测。</li>
-<li>怪物和史莱姆出没层在所有版本中都会持续存在，同一天可以多次进入。</li>
-<li>采石场层是 1.4 加入的：该层使用灰色的采石场矿井地图，会刷出灰色和棕色史莱姆以及<a href="https://zh.stardewvalleywiki.com/%E5%B9%BD%E7%81%B5%E5%A4%B4%E9%AA%A8">幽灵头骨</a>。只有解锁采石场后才会出现，并且会覆盖其他类型的怪物出没层，因此只有存档能进入采石场时才会计算。</li>
-<li>恐龙层也是 1.4 加入的：地面长满青草，主要怪物是<a href="https://zh.stardewvalleywiki.com/%E9%9C%B8%E7%8E%8B%E5%96%B7%E7%81%AB%E9%BE%99">霸王喷火龙</a>。它只会出现在骷髅洞穴中，本工具最多检查到第 500 层。这项预测并非百分之百准确，因为游戏为骷髅洞穴每层挑选地图时用的是另一个无法预测的随机数，而部分地图不能成为恐龙层。</li>
-</ul>
-<!-- divs inside of fieldsets because of Chrome bugs with flex display -->
+<p class="intro" id="mines-intro"><a href="https://zh.stardewvalleywiki.com/%E7%9F%BF%E4%BA%95">矿井</a>和<a href="https://zh.stardewvalleywiki.com/%E9%AA%B7%E9%AB%85%E6%B4%9E%E7%A9%B4">骷髅洞穴</a>每天的特殊层。</p>
 <fieldset id="mines-buttons"><div class="buttons">
 <button id="mines-prev-year" type="button" class="browse">&lt;&lt; 上一年</button>
 <button id="mines-prev-month" type="button" class="browse">&lt; 上个月</button>
@@ -363,24 +351,23 @@
 </section>
 <section id="sec-minechest" class="tab-panel">
 <h3>矿井宝箱</h3>
-<p class="intro" id="minechest-intro">从 1.5 版本开始，高级开局选项中可以让矿井奖励宝箱的物品随机化。这些物品可以预测，见下表。注意即使开启了这个选项，有些宝箱仍然只有一种可能的奖励。</p>
+<p class="intro" id="minechest-intro">从 1.5 开始，开局时可在高级选项中随机化矿井宝箱的奖励。下表为各宝箱的奖励，部分宝箱即使随机化也只有一种。</p>
 <output id="out-minechest"> </output>
 </section>
 <section id="sec-mystery" class="tab-panel">
 <h3>谜之盒</h3>
-<p class="intro" id="mystery-intro">预测在克林特的<a href="https://zh.stardewvalleywiki.com/%E9%93%81%E5%8C%A0%E9%93%BA">铁匠铺</a>打开各类<a href="https://zh.stardewvalleywiki.com/%E8%B0%9C%E4%B9%8B%E7%9B%92">谜之盒</a>的结果。已开盒数是所有种类共用的累计计数。可以每次浏览 20 个，也可以搜索（不区分大小写，可匹配中文或英文名，支持正则表达式）。
-多人游戏中每位玩家的计数分开记录，浏览结果默认按房主的计数定位和高亮。</p>
-<p>开盒越多，得到<span class="book">《谜之书》</span>的概率越高，直到得到为止。本工具会根据存档中房主是否已获得这本书来预测，也可以用网址参数覆盖。因此如果还没拿到书，长期搜索的结果最后会几乎全是这本书。</p>
-<p>如果已解锁耕种精通的加成，金色谜之盒的掉落池会略有不同。由于随机判定的顺序，这通常会导致选中的物品不同，所以金色谜之盒分成了两列结果。</p>
-<p>结果为“季节种子”时，种子种类取决于当季，无法预测（冬季时任何种子都有可能）。可能的种子包括花椰菜、青豆、防风草、土豆、辣椒、小萝卜、小麦、玉米、茄子、洋蓟和南瓜。</p>
-<p>结果为“浣熊种子”时，种子种类与当天挖种子点得到的相同。可能的种子包括胡萝卜、夏南瓜、西兰花和粉瓜。</p>
+<p class="intro" id="mystery-intro">在克林特的<a href="https://zh.stardewvalleywiki.com/%E9%93%81%E5%8C%A0%E9%93%BA">铁匠铺</a>开<a href="https://zh.stardewvalleywiki.com/%E8%B0%9C%E4%B9%8B%E7%9B%92">谜之盒</a>的结果。所有谜之盒共用一个计数，多人存档中每位玩家分开计数，默认显示房主的进度。</p>
+<p>打开次数越多，获得<span class="book">《谜之书》</span>的概率越高，直到获得为止。如果房主尚未获得，靠后的结果可能几乎全是这本书。</p>
+<p>解锁耕种精通后，金色谜之盒的结果通常不同，因此分两列显示。</p>
+<p>“季节种子”的种类取决于当季，冬季则可能为任意一种：花椰菜、青豆、防风草、土豆、辣椒、小萝卜、小麦、玉米、茄子、洋蓟和南瓜。</p>
+<p>“浣熊种子”和当天挖种子点得到的相同，可能是胡萝卜、夏南瓜、西兰花或粉瓜。</p>
 <p class="note" id="mystery-note"></p>
 <fieldset id="mystery-player">
 选择玩家：<select id="mystery-player-select" class="player">
 </select><br />
 </fieldset>
 <fieldset id="mystery-search">
-<input type="text" id="mystery-search-text" class="search" aria-label="搜索物品">
+<input type="text" id="mystery-search-text" class="search" aria-label="搜索物品" placeholder="物品，支持正则">
 <button id="mystery-search-button" type="button" class="search">搜索</button><br />
 搜索范围：<select id="mystery-search-range">
 <option value="100">100 个盒子</option>
@@ -388,7 +375,7 @@
 <option value="500">500 个盒子</option>
 <option value="1000">1000 个盒子</option>
 </select><br />
-<label><input type="checkbox" id="mystery-search-all"> 从第一个盒子开始搜索，而不是从当前计数</label>
+<label><input type="checkbox" id="mystery-search-all"> 从第一个盒子开始搜索</label>
 </fieldset>
 <fieldset id="mystery-buttons"><div class="buttons">
 <button id="mystery-prev-100" type="button" class="browse">&lt;&lt; 前 100 个</button>
@@ -401,10 +388,11 @@
 </section>
 <section id="sec-night" class="tab-panel">
 <h3>夜间事件</h3>
-<p class="intro" id="night-intro">这份日历预测农场上可能发生的<a href="https://zh.stardewvalleywiki.com/%E9%9A%8F%E6%9C%BA%E4%BA%8B%E4%BB%B6">夜间事件</a>。第二天有玩家举行婚礼时不会发生这些事件；完成<a href="https://zh.stardewvalleywiki.com/%E6%94%B6%E9%9B%86%E5%8C%85">社区中心的整个房间</a>或购买 <a href="https://zh.stardewvalleywiki.com/Joja%E7%A4%BE%E5%8C%BA%E5%8F%91%E5%B1%95%E7%94%B3%E8%AF%B7%E4%B9%A6">Joja 社区发展计划</a>项目后的修复事件也会取代它们。
-大多数事件还需要通过其他检查（例如找到合适的位置）才会真正发生，所以<span class="strong">并不保证百分之百发生</span>。尤其是<a href="https://zh.stardewvalleywiki.com/%E9%9A%8F%E6%9C%BA%E4%BA%8B%E4%BB%B6">奇怪的胶囊</a>和石猫头鹰事件在早期版本中<a href="https://www.reddit.com/r/StardewValley/comments/5aj878/the_last_mystery_and_a_technical_explanation/">极为罕见</a>，并且从 1.5.3 起奇怪的胶囊每个存档只会出现一次。</p>
-<p>1.6 版本在温室修复后新增了暴风事件；即使暴风已经发生过，它仍会多消耗一次随机判定，从而改变之后事件的预测。日历上用树桩图标标出可能刮暴风的日子。本工具会尝试检测温室是否已修复（也可以用网址参数设置），并据此预测其他事件。温室尚未修复时，查看未来的事件要谨慎。</p>
-<p class="note">注意：在 1.2 版本中，如果农夫还能生孩子，事件类型可能会判断错误。</p>
+<p class="intro" id="night-intro">农场上可能发生的<a href="https://zh.stardewvalleywiki.com/%E9%9A%8F%E6%9C%BA%E4%BA%8B%E4%BB%B6">夜间事件</a>。大多数事件还要满足其他条件（比如有合适的位置），因此<span class="strong">不保证发生</span>。</p>
+<p>如果第二天有婚礼，当晚不会有事件。完成<a href="https://zh.stardewvalleywiki.com/%E6%94%B6%E9%9B%86%E5%8C%85">社区中心的整个房间</a>或购买 <a href="https://zh.stardewvalleywiki.com/Joja%E7%A4%BE%E5%8C%BA%E5%8F%91%E5%B1%95%E7%94%B3%E8%AF%B7%E4%B9%A6">Joja 社区发展计划</a>项目后，当晚会改为修复事件。</p>
+<p>奇怪的胶囊和石猫头鹰在早期版本里<a href="https://www.reddit.com/r/StardewValley/comments/5aj878/the_last_mystery_and_a_technical_explanation/">极为罕见</a>。从 1.5.3 开始，奇怪的胶囊每个存档只会出现一次。</p>
+<p>1.6 版中，温室修复后，会触发一次夜间暴风，可能的日期标有树桩图标。暴风会影响之后的所有结果，因此温室修复前，未来的事件仅供参考。</p>
+<p class="note">1.2 版存档中，如果农夫仍可生育，事件类型可能不准确。</p>
 <fieldset id="night-buttons"><div class="buttons">
 <button id="night-prev-year" type="button" class="browse">&lt;&lt; 上一年</button>
 <button id="night-prev-month" type="button" class="browse">&lt; 上个月</button>
@@ -416,8 +404,8 @@
 </section>
 <section id="sec-prize" class="tab-panel">
 <h3>兑奖机</h3>
-<p class="intro" id="prize-intro">预测镇长家里兑奖机用<a href="https://zh.stardewvalleywiki.com/%E5%85%91%E5%A5%96%E5%88%B8">兑奖券</a>兑换到的奖品。</p>
-<p>结果为“浣熊种子”时，种子种类与当天挖种子点得到的相同。可能的种子包括胡萝卜、夏南瓜、西兰花和粉瓜。</p>
+<p class="intro" id="prize-intro">在镇长家的兑奖机使用<a href="https://zh.stardewvalleywiki.com/%E5%85%91%E5%A5%96%E5%88%B8">兑奖券</a>兑换的奖品。</p>
+<p>“浣熊种子”和当天挖种子点得到的相同，可能是胡萝卜、夏南瓜、西兰花或粉瓜。</p>
 <p class="note" id="prize-note"></p>
 <fieldset id="prize-player">
 选择玩家：<select id="prize-player-select" class="player">
@@ -434,8 +422,8 @@
 </section>
 <section id="sec-raccoon" class="tab-panel">
 <h3>浣熊收集包</h3>
-<p class="intro" id="raccoon-intro">预测<a href="https://zh.stardewvalleywiki.com/%E6%B5%A3%E7%86%8A">浣熊</a>会要什么物品，以及完成后给什么奖励。需求物品常常随季节变化，这时会列出四个季节的选项。</p>
-<p>有些奖励是“下一个未出货物品”：如果已收集至少 100 个金色核桃且尚未达成“全部出货”，奖励就是出货收藏页中第一个还没出货的物品；否则是四个谜之盒。</p>
+<p class="intro" id="raccoon-intro"><a href="https://zh.stardewvalleywiki.com/%E6%B5%A3%E7%86%8A">浣熊</a>每次需要的物品和给予的奖励。所需物品随季节变化时，会列出全部四个季节。</p>
+<p>“下一个未出货物品”是出货收藏页里第一个尚未出货的物品。金色核桃不足 100 个，或已达成“全部货物”时，奖励改为谜之盒。</p>
 <p class="note" id="raccoon-note"></p>
 <fieldset id="raccoon-buttons"><div class="buttons">
 <button id="raccoon-prev-50" type="button" class="browse">&lt;&lt; 前 50 次</button>
@@ -448,11 +436,10 @@
 </section>
 <section id="sec-sandy" class="tab-panel">
 <h3>桑迪的绿洲商店</h3>
-<p class="intro" id="sandy-intro"><a href="https://zh.stardewvalleywiki.com/%E6%A1%91%E8%BF%AA">桑迪</a>在<a href="https://zh.stardewvalleywiki.com/%E7%BB%BF%E6%B4%B2">绿洲</a>出售的部分商品。她的库存大多固定，但从 1.4 版本开始每天会随机出售一件上衣，价格固定为 1000 金，可以预测，见下表。
-可以按周浏览，也可以搜索（不区分大小写，可匹配中文或英文名，支持正则表达式）。</p>
-<p>无法通过<a href="https://zh.stardewvalleywiki.com/%E8%A3%81%E7%BC%9D">裁缝</a>制作的上衣会被标出：创建角色时可选的上衣会注明款号，不能在创建角色时选的标为<span class="note">绿洲独有</span>。在 1.6 中这两类上衣大概都能随机掉落。</p>
+<p class="intro" id="sandy-intro">从 1.4 开始，<a href="https://zh.stardewvalleywiki.com/%E6%A1%91%E8%BF%AA">桑迪</a>的<a href="https://zh.stardewvalleywiki.com/%E7%BB%BF%E6%B4%B2">绿洲</a>商店每天随机出售一件上衣，售价 1000 金。</p>
+<p>无法通过<a href="https://zh.stardewvalleywiki.com/%E8%A3%81%E7%BC%9D">裁缝</a>制作的上衣会有标记：创建角色时可选的注明款号，其余标为<span class="note">绿洲独有</span>。在 1.6 中，这些上衣可能也会随机掉落。</p>
 <fieldset id="sandy-search">
-<input type="text" id="sandy-search-text" class="search" aria-label="搜索上衣">
+<input type="text" id="sandy-search-text" class="search" aria-label="搜索上衣" placeholder="上衣，支持正则">
 <button id="sandy-search-button" type="button" class="search">搜索</button><br />
 搜索范围：<select id="sandy-search-range">
 <option value="1">1 年</option>
@@ -461,7 +448,7 @@
 <option value="5">5 年</option>
 <option value="10">10 年</option>
 </select><br />
-<label><input type="checkbox" id="sandy-search-all"> 从第 1 年春季 1 日开始搜索，而不是从今天</label>
+<label><input type="checkbox" id="sandy-search-all"> 从第 1 年春季 1 日开始搜索</label>
 </fieldset>
 <fieldset id="sandy-buttons"><div class="buttons">
 <button id="sandy-prev-year" type="button" class="browse">&lt;&lt; 上一年</button>
@@ -474,7 +461,8 @@
 </section>
 <section id="sec-statue" class="tab-panel">
 <h3>精通雕像的祝福</h3>
-<p class="intro" id="statue-intro">这份日历预测两座精通雕像的效果。<a href="https://zh.stardewvalleywiki.com/%E7%A5%9D%E7%A6%8F%E9%9B%95%E5%83%8F">祝福雕像</a>可能列出两种结果，取决于当天是否下雨；传统节日当天也按下雨的结果计算。如果抽到“蝴蝶祝福”（只在不下雨时出现），鼠标悬停在“...”上可以看到每位玩家该去哪张地图找蝴蝶。矮人之王雕像每天都会给每位玩家两个选项，这里列出的就是这两个选项。</p>
+<p class="intro" id="statue-intro">两座精通雕像每天的效果。<a href="https://zh.stardewvalleywiki.com/%E7%A5%9D%E7%A6%8F%E9%9B%95%E5%83%8F">祝福雕像</a>在下雨和不下雨时的结果可能不同，节日当天按下雨计算。矮人之王雕像每天给每位玩家两个选项。</p>
+<p>“蝴蝶祝福”的蝴蝶所在地图见“...”的悬停提示。</p>
 <p class="note" id="staute-note"></p>
 <fieldset id="statue-buttons"><div class="buttons">
 <button id="statue-prev-year" type="button" class="browse">&lt;&lt; 上一年</button>
@@ -487,8 +475,8 @@
 </section>
 <section id="sec-train" class="tab-panel">
 <h3>火车时刻表</h3>
-<p class="intro" id="train-intro">这份日历预测<a href="https://zh.stardewvalleywiki.com/%E9%93%81%E8%B7%AF">铁路</a>上火车出现的时间。火车出现的时间可以预测，但车厢类型和掉落物品的数量无法预测。</p>
-<p class="note">注意：读取或重新读取存档后的第一天不会有火车。</p>
+<p class="intro" id="train-intro">火车经过<a href="https://zh.stardewvalleywiki.com/%E9%93%81%E8%B7%AF">铁路</a>的时间。车厢类型和掉落数量无法预测。</p>
+<p class="note">读档后的第一天不会有火车。</p>
 <fieldset id="train-buttons"><div class="buttons">
 <button id="train-prev-year" type="button" class="browse">&lt;&lt; 上一年</button>
 <button id="train-prev-month" type="button" class="browse">&lt; 上个月</button>
@@ -500,11 +488,11 @@
 </section>
 <section id="sec-cart" class="tab-panel">
 <h3 id="cart-title">旅行货车与夜市商船</h3>
-<p class="intro" id="cart-intro"><a href="https://zh.stardewvalleywiki.com/%E6%97%85%E8%A1%8C%E8%B4%A7%E8%BD%A6">旅行货车</a>的商品列表。每周五和周日（上午 6 点至晚上 8 点）货车会停在<a href="https://zh.stardewvalleywiki.com/%E7%85%A4%E7%9F%BF%E6%A3%AE%E6%9E%97">煤矿森林</a>，部分节日也会出现。可以按周浏览（每个节日单独算一周），也可以搜索（不区分大小写，可匹配中文或英文名，支持正则表达式）。</p>
-<p>1.6 版本大幅修改了商品的挑选方式。对于未安装模组的存档，预测效果相当好，但仍有一些问题，比如家具价格，以及随机技能书经常判断错误。如果安装了添加物品或家具的模组，大部分货车预测都会更加不准。</p>
+<p class="intro" id="cart-intro"><a href="https://zh.stardewvalleywiki.com/%E6%97%85%E8%A1%8C%E8%B4%A7%E8%BD%A6">旅行货车</a>每周五、周日 6:00–20:00 停在<a href="https://zh.stardewvalleywiki.com/%E7%85%A4%E7%9F%BF%E6%A3%AE%E6%9E%97">煤矿森林</a>，部分节日也会出现。</p>
+<p>1.6 大幅修改了商品的选取方式，家具价格和随机技能书的预测经常不准确。安装了添加物品或家具的模组时，误差会更大。</p>
 <p class="note" id="cart-note"></p>
 <fieldset id="cart-search">
-<input type="text" id="cart-search-text" class="search" aria-label="搜索物品">
+<input type="text" id="cart-search-text" class="search" aria-label="搜索物品" placeholder="物品，支持正则">
 <button id="cart-search-button" type="button" class="search">搜索</button><br />
 搜索范围：<select id="cart-search-range">
 <option value="1">1 年</option>
@@ -513,7 +501,7 @@
 <option value="5">5 年</option>
 <option value="10">10 年</option>
 </select><br />
-<label><input type="checkbox" id="cart-search-all"> 从第 1 年春季 1 日开始搜索，而不是从今天</label>
+<label><input type="checkbox" id="cart-search-all"> 从第 1 年春季 1 日开始搜索</label>
 </fieldset>
 <fieldset id="cart-buttons"><div class="buttons">
 <button id="cart-prev-year" type="button" class="browse">&lt;&lt; 上一年</button>
@@ -526,9 +514,8 @@
 </section>
 <section id="sec-wallpaper" class="tab-panel">
 <h3>皮埃尔和 Joja 的壁纸</h3>
-<p class="intro" id="wallpaper-intro">这份日历预测皮埃尔的杂货店和 Joja 超市出售的<a href="https://zh.stardewvalleywiki.com/%E5%A3%81%E7%BA%B8">壁纸</a>和<a href="https://zh.stardewvalleywiki.com/%E5%9C%B0%E6%9D%BF">地板</a>。它主要用于一个旧漏洞：壁纸会被当成另一种物品（即结果中的“对应物品”）。从 1.4 开始这类漏洞大多已被修复，“对应物品”已经没有意义，但如果想在不买<a href="https://zh.stardewvalleywiki.com/%E7%9B%AE%E5%BD%95">目录</a>的情况下买到某款墙面或地板，这个页面仍然有用。</p>
-<p>本工具会根据存档（或网址参数）中社区中心的完成状态决定是否显示某家商店。</p>
-<p>由于 1.6 对商店的改动，皮埃尔和 Joja 总是出售相同的壁纸，地板也经常（但并非总是）相同。</p>
+<p class="intro" id="wallpaper-intro">皮埃尔的杂货店和 Joja 超市每天出售的<a href="https://zh.stardewvalleywiki.com/%E5%A3%81%E7%BA%B8">壁纸</a>和<a href="https://zh.stardewvalleywiki.com/%E5%9C%B0%E6%9D%BF">地板</a>，无需购买<a href="https://zh.stardewvalleywiki.com/%E7%9B%AE%E5%BD%95">目录</a>也能找到想要的款式。显示的商店取决于社区中心的完成情况。</p>
+<p>“对应物品”来自一个旧漏洞：壁纸会被当成另一种物品。1.4 之后基本已经修复。</p>
 <fieldset id="wallpaper-buttons"><div class="buttons">
 <button id="wallpaper-prev-year" type="button" class="browse">&lt;&lt; 上一年</button>
 <button id="wallpaper-prev-week" type="button" class="browse">&lt; 上一周</button>
@@ -540,7 +527,7 @@
 </section>
 <section id="sec-greenrain" class="tab-panel">
 <h3>天气与绿雨</h3>
-<p class="intro" id="greenrain-intro">从 1.6 开始，鹈鹕镇的天气可以部分预测。显示“雨天”时，实际可能（无法预测地）升级为雷雨；显示“晴天”时，可能变为刮风或下雪（取决于季节）。姜岛的天气无法预测。</p>
+<p class="intro" id="greenrain-intro">从 1.6 开始可以预测鹈鹕镇的大致天气。雨天可能变成雷雨，晴天可能变成刮风或下雪。姜岛的天气无法预测。</p>
 <p class="note" id="greenrain-note"></p>
 <fieldset id="greenrain-buttons"><div class="buttons">
 <button id="greenrain-prev-year" type="button" class="browse">&lt;&lt; 上一年</button>
@@ -553,7 +540,7 @@
 </section>
 <section id="sec-winterstar" class="tab-panel">
 <h3>冬日星盛宴的神秘礼物</h3>
-<p class="intro" id="winterstar-intro">显示<a href="https://zh.stardewvalleywiki.com/%E5%86%AC%E6%97%A5%E6%98%9F%E7%9B%9B%E5%AE%B4">冬日星盛宴</a>上的秘密送礼对象。玩家实际收到的礼物无法可靠预测，但会列出所有可能的礼物。从 1.5 开始，<a href="https://zh.stardewvalleywiki.com/%E9%9B%B7%E6%AC%A7">雷欧</a>是否在山谷会影响结果，本工具按雷欧当前的状态预测。</p>
+<p class="intro" id="winterstar-intro"><a href="https://zh.stardewvalleywiki.com/%E5%86%AC%E6%97%A5%E6%98%9F%E7%9B%9B%E5%AE%B4">冬日星盛宴</a>上每位玩家的送礼对象和送礼人。实际收到的礼物无法预测，仅列出所有可能。从 1.5 开始，<a href="https://zh.stardewvalleywiki.com/%E9%9B%B7%E6%AC%A7">雷欧</a>是否住在山谷会影响结果，此处按存档当前状态计算。</p>
 <p class="note" id="winterstar-note"></p>
 <fieldset id="winterstar-buttons"><div class="buttons">
 <button id="winterstar-prev" type="button" class="browse">&lt; 上一年</button>
@@ -567,7 +554,7 @@
 </div>
 
 <div id="changelog" class="panel">
-<noscript><span class="error">浏览器不支持或禁用了 JavaScript，星露谷预测器无法运行。</span></noscript>
+<noscript><span class="error">请先启用 JavaScript。</span></noscript>
 <h2 id="sec_changelog">更新日志（原版）</h2>
 <ul>
 <li>2024-04-20 · v5.0.8 · 修复上次更新导致的高级用法失效；改进多人存档的检查</li>
